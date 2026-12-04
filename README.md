@@ -35,7 +35,7 @@ make run        # boot it; the site is on http://localhost:8080/
 
 `make try` builds what the `/try/` page boots in the reader's browser:
 detrytus's WebAssembly module (from a detrytus checkout next to this one,
-or `DETRYTUS=path`; needs `rustup target add wasm32-unknown-unknown`)
+or `DETRYTUS_SRC=path`; needs `rustup target add wasm32-unknown-unknown`)
 and a trylobite disk, both gzipped, in `static/try/`. They are build
 output, not in git. Without them the page shows but cannot boot.
 

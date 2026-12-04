@@ -8,7 +8,7 @@
 # `tools/fs.py www` puts out/ in /var/www over its placeholder index.html.
 
 TRYLOBITE ?= ../trylobite
-DETRYTUS ?= ../detrytus
+DETRYTUS_SRC ?= ../detrytus
 PORT ?= 8080
 BLOCKS ?= 243
 
@@ -29,11 +29,13 @@ site.img: out/index.html
 # /try/: detrytus's rust/wasm module, and a trylobite disk with no
 # services that want a network (the browser's machine has none). Both
 # gzipped; the page unpacks them. Needs the wasm32-unknown-unknown target.
+# DETRYTUS_SRC, not DETRYTUS: trylobite's tools/fs.py reads $DETRYTUS as
+# the detrytus binary, and make exports command-line variables to it.
 try: static/try/detrytus.wasm.gz static/try/disk.img.gz
 
 static/try/detrytus.wasm.gz: FORCE
-	cargo build --manifest-path $(DETRYTUS)/Cargo.toml --release -p detrytus-wasm --target wasm32-unknown-unknown
-	gzip -9cn $(DETRYTUS)/target/wasm32-unknown-unknown/release/detrytus_wasm.wasm > $@
+	cargo build --manifest-path $(DETRYTUS_SRC)/Cargo.toml --release -p detrytus-wasm --target wasm32-unknown-unknown
+	gzip -9cn $(DETRYTUS_SRC)/target/wasm32-unknown-unknown/release/detrytus_wasm.wasm > $@
 
 static/try/disk.img.gz: FORCE
 	$(MAKE) -C $(TRYLOBITE) DISK=$(abspath try.img.tmp) BLOCKS=$(BLOCKS) ENABLED="" $(abspath try.img.tmp)

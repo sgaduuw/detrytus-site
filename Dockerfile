@@ -68,7 +68,7 @@ COPY content content
 COPY img img
 COPY static static
 # `make try` first: its two files go into out/ and so onto the disk.
-RUN make try disk TRYLOBITE=/src/trylobite DETRYTUS=/src/detrytus \
+RUN make try disk TRYLOBITE=/src/trylobite DETRYTUS_SRC=/src/detrytus \
 	&& make -C /src/trylobite clean-rust
 
 FROM debian:trixie-slim
