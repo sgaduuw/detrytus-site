@@ -35,7 +35,7 @@ make run        # boot it; the site is on http://localhost:8080/
 
 `make try` builds what the `/try/` page boots in the reader's browser:
 detrytus's WebAssembly module (from a detrytus checkout next to this one,
-or `DETRYTUS=path`; needs `rustup target add wasm32-unknown-unknown`)
+or `DETRYTUS_SRC=path`; needs `rustup target add wasm32-unknown-unknown`)
 and a trylobite disk, both gzipped, in `static/try/`. They are build
 output, not in git. Without them the page shows but cannot boot.
 
@@ -51,6 +51,12 @@ from the trylobite commit in `trylobite.rev`, with the detrytus that
 commit's own `detrytus.rev` names, so the two always match. To move to a
 newer trylobite, put its commit in `trylobite.rev`, check `make disk` and
 `make run` against a checkout at that commit, and commit the change.
+
+The `/try/` page's WebAssembly module comes from the detrytus commit in
+`detrytus-wasm.rev`, on its own: it runs in the reader's browser and only
+boots trylobite's disk, so it need not match the detrytus that serves the
+site. The image runs `make try` before `make disk`, so both of the page's
+files are on the disk.
 
 `.github/workflows/image.yml` builds it for every pull request and, on a
 push to main, publishes it as `ghcr.io/sgaduuw/detrytus-site`, tagged

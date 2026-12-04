@@ -2,8 +2,11 @@
 #
 # The build stage makes site.img the way `make disk` does, from the
 # trylobite commit trylobite.rev pins, with the detrytus that commit's
-# detrytus.rev pins (so the two cannot disagree). The runtime stage holds
-# only detrytus, the disk and the entrypoint.
+# detrytus.rev pins (so the two cannot disagree). The /try/ page's
+# WebAssembly module comes from the detrytus commit detrytus-wasm.rev
+# pins: it runs in the reader's browser, not against this trylobite, so it
+# can move on its own. The runtime stage holds only detrytus, the disk and
+# the entrypoint.
 #
 # The layers are ordered by how often they change: the toolchain and
 # trylobite's own build depend on trylobite.rev alone, so a change to the
@@ -45,12 +48,28 @@ ENV PATH=/opt/detrytus/bin:$PATH
 # no layer, and no build cache, keeps them.
 RUN make BLOCKS=243 disk.img kernel && make clean-rust
 
+# The /try/ page's module: detrytus's rust/wasm for wasm32, on stable Rust
+# (detrytus pins no toolchain; trylobite's rust-toolchain.toml still picks
+# its own inside its tree). `make try` below finds it built.
+COPY detrytus-wasm.rev /src/detrytus-wasm.rev
+WORKDIR /src/detrytus
+RUN rev=$(tr -d '[:space:]' < /src/detrytus-wasm.rev) \
+	&& git init -q \
+	&& git remote add origin https://github.com/sgaduuw/detrytus \
+	&& git fetch -q --depth 1 origin "$rev" \
+	&& git checkout -q FETCH_HEAD \
+	&& rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown \
+	&& rustup default stable \
+	&& cargo build --release -p detrytus-wasm --target wasm32-unknown-unknown
+
 WORKDIR /src/site
 COPY Makefile build.py pyproject.toml uv.lock ./
 COPY content content
 COPY img img
 COPY static static
-RUN make disk TRYLOBITE=/src/trylobite && make -C /src/trylobite clean-rust
+# `make try` first: its two files go into out/ and so onto the disk.
+RUN make try disk TRYLOBITE=/src/trylobite DETRYTUS_SRC=/src/detrytus \
+	&& make -C /src/trylobite clean-rust
 
 FROM debian:trixie-slim
 RUN apt-get update \
