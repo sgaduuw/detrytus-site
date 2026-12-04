@@ -1,6 +1,7 @@
 ---
-title: Try trylobite in your browser
-description: Boot trylobite, the operating system for the balanced-ternary computer detrytus, on an emulator running in your browser, and type at its shell.
+title: Run a ternary computer in your browser: trylobite on detrytus
+description: Boot trylobite on detrytus, a balanced-ternary computer, in an emulator compiled to WebAssembly, and type at its shell. Nothing to install.
+stylesheet: https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css
 ---
 
 # Try trylobite
@@ -23,6 +24,9 @@ Some things to type at the `$` prompt, each followed by Enter:
   many of the machine's three harts (its processor cores) it used.
 - `date` reads the clock, which comes from your computer.
 - `cat /etc/passwd` shows a file.
+- `echo hello > notes`, then `ls -l notes` and `cat notes`, writes a file
+  to the [copy-on-write disk](/filesystem/) and reads it back.
+- `df` says how much of the disk's 243 blocks is in use.
 - `echo $((3 * 9))` does arithmetic, in ternary underneath.
 - `rmandel` draws a Mandelbrot set, in a Rust program compiled for detrytus.
 - `exit` ends the shell, and the machine powers off.
@@ -31,8 +35,17 @@ There is no network here: the machine has no network card, so the
 programs that need one wait for it. Whatever you change on the disk is
 gone when you leave or reload the page.
 
+## What you are typing into
+
+- [Counting in threes](/): balanced ternary, the way of writing numbers
+  everything here is built on.
+- [detrytus](/detrytus/): the machine, a balanced-ternary computer that
+  exists as a specification and an emulator.
+- [trylobite](/trylobite/): the operating system at the `$` prompt.
+- [How files are kept](/filesystem/): how the disk you are writing to
+  survives a sudden power cut.
+
 <noscript><p>This page needs JavaScript and WebAssembly.</p></noscript>
 
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css">
 <script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/lib/xterm.js"></script>
 <script src="/try/try.js"></script>

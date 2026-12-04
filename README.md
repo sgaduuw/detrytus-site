@@ -97,7 +97,14 @@ the kill.
 - Trits are written `+`, `0` and `−` (the minus sign, U+2212), matching
   detrytus's `docs/isa.md`.
 - Links between pages are root-relative (`/detrytus/`), so the site works
-  under any host name.
+  under any host name. The one exception is each page's canonical and Open
+  Graph URL, which `build.py` makes from `SITE_URL` (by default
+  `https://detrytus.eelcowesemann.nl`).
+- End a page with a "Where to go next" block (`<div class="next">`) that
+  leads on through the site, `/try/` included, after any "Read more" links
+  to the repositories.
+- A page that needs its own stylesheet names it in its front matter
+  (`stylesheet: URL`), so it lands in the page's `<head>`.
 - No em dashes.
 
 ## License

@@ -14,6 +14,7 @@ mode with the text.
 """
 
 import html
+import os
 import re
 import shutil
 import sys
@@ -22,6 +23,9 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).parent
+# Where the site is published, for the canonical and Open Graph URLs, the
+# only absolute links it makes. SITE_URL overrides it for a copy elsewhere.
+SITE_URL = os.environ.get("SITE_URL", "https://detrytus.eelcowesemann.nl").rstrip("/")
 NAV = [
     ("/", "Counting in threes"),
     ("/detrytus/", "detrytus"),
@@ -37,8 +41,15 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="detrytus">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{canonical}">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">{head}
 </head>
 <body>
 <header class="site">
@@ -104,9 +115,16 @@ def render(path: Path) -> tuple[str, str]:
     nav = "".join(
         f'<a href="{href}"{current if href == url else ""}>{label}</a>' for href, label in NAV
     )
+    # A page's own stylesheet (front matter `stylesheet: URL`) goes in the
+    # head, after the site's.
+    head = ""
+    if sheet := meta.get("stylesheet"):
+        head = f'\n<link rel="stylesheet" href="{html.escape(sheet, quote=True)}">'
     page = PAGE.format(
-        title=html.escape(meta["title"]),
+        title=html.escape(meta["title"], quote=True),
         description=html.escape(meta.get("description", ""), quote=True),
+        canonical=html.escape(SITE_URL + url, quote=True),
+        head=head,
         nav=nav,
         body=body,
     )
