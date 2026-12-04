@@ -1,5 +1,5 @@
 ---
-title: How trylobite keeps your files
+title: How trylobite keeps your files: a crash-safe, copy-on-write filesystem
 description: How the trylobite operating system stores files on its disk so that a power cut never leaves them half written, explained with a catalogue, a pair of bookmarks and no jargon.
 ---
 
@@ -85,7 +85,7 @@ block, never over the old one.
 All that is left is to tell the disk which catalogue is the current one.
 That is the bookmark's job. The bookmark is a single block that says
 "the catalogue's top page is here", and changing it is the very last step
-of any change.
+of any change. Filesystem designers call it the *superblock*.
 
 trylobite keeps *two* bookmarks and writes them in turn: if the last
 change wrote bookmark 0, the next one writes bookmark 1. Each bookmark is
@@ -113,7 +113,7 @@ broken.
 
 Disks are not perfect. Now and then a block comes back from the disk
 different from how it was written. So every page carries a *sum*: a number
-worked out from everything on the page. The page above it writes down what
+worked out from everything on the page. Programmers call it a *checksum*. The page above it writes down what
 the sum should be, and the bookmark does the same for the top page.
 
 ![A page records that page 12 should add up to 4721 and page 15 to 3388. Page 12 adds up to 4721: it matches, so it is read. Page 15 adds up to 3390: it differs, so it is treated as damaged and not trusted.](img/checksum.svg "Each page checks the pages below it. (The numbers are made up.)")
@@ -165,7 +165,7 @@ like 4,096 or 512, trylobite picks the nearest power of three that fits:
 
 A block is exactly one page of the machine's memory, so the filesystem
 can hand a whole block to a program in one go. Like everything in
-detrytus's memory, a block is *centred*: its trytes are numbered from
+[detrytus's memory](/detrytus/), a block is *centred*: its trytes are numbered from
 −9,841 to +9,841, with 0 in the middle, rather than from 0 upwards.
 
 **One character fits in one tryte.** A byte has 256 possible values, room
@@ -182,6 +182,7 @@ site, for instance, are stored one byte to a tryte, as the web expects.
 
 **Options add up like the weights on the scale.** When a program opens a
 file, it can ask for extras, each one a power of three:
+{: #options }
 
 | Option | Value |
 |---|---:|
@@ -222,6 +223,13 @@ one catalogue, and snapshots are planned.
 
 The full description, with every block, record and check, is trylobite's
 [`docs/filesystem.md`](https://github.com/sgaduuw/trylobite/blob/main/docs/filesystem.md).
-To try the filesystem yourself, [boot trylobite](/trylobite/) and make a
-few files: `tools/fs.py ls disk.img` on your own computer then lists what
-you made.
+To try the filesystem yourself, [boot trylobite in your browser](/try/)
+and make a few files. Booted [on your own computer](/trylobite/) instead,
+`tools/fs.py ls disk.img` then lists what you made from outside.
+
+## Where to go next
+
+<div class="next">
+<a href="/try/"><strong>Try it yourself</strong> Boot trylobite in your browser, look around <code>/bin</code> and <code>/etc</code>, and write a few files to a live copy-on-write disk.</a>
+<a href="/trylobite/"><strong>trylobite</strong> The rest of the operating system these files live in.</a>
+</div>

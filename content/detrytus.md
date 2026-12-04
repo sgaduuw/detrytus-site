@@ -29,6 +29,13 @@ The name is *detritus* with a *tryte* in it.
 
 </div>
 
+The last row is what makes detrytus a modern design. An operating system
+needs the machine under it to keep programs apart (privilege rings), to
+stop a program that does something wrong and hand control to the system
+(traps), to give each program memory of its own (virtual memory), and to
+interrupt a program when something outside it happens. detrytus has all
+of these, built in balanced ternary.
+
 ## Ternary, not binary in disguise
 
 Where ternary lets a feature be simpler than its binary equivalent, the
@@ -80,5 +87,9 @@ specified in
 and the reasons behind the design are in
 [`CONTEXT.md`](https://github.com/sgaduuw/detrytus/blob/main/CONTEXT.md).
 
-To see the machine do something real, boot [trylobite](/trylobite/), the
-operating system written for it.
+## Where to go next
+
+<div class="next">
+<a href="/trylobite/"><strong>trylobite</strong> The operating system written for detrytus: a small Unix-like system with a shell, files and a network.</a>
+<a href="/try/"><strong>Try it</strong> Boot trylobite on detrytus in your browser, with nothing to install.</a>
+</div>

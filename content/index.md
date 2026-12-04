@@ -154,7 +154,8 @@ detrytus asks a what-if question: what would a ternary computer look like
 if it had kept pace with fifty years of progress in ordinary ones? It
 exists as a detailed design and a program that pretends to be the machine,
 so it runs on an ordinary laptop. It even has its own operating system,
-trylobite, which is what sent you this page.
+[trylobite](/trylobite/), which is what sent you this page, and which you
+can [boot in your browser](/try/) right now.
 
 ## Where to go next
 
@@ -162,4 +163,5 @@ trylobite, which is what sent you this page.
 <a href="/detrytus/"><strong>detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
 <a href="/trylobite/"><strong>trylobite</strong> The operating system: a Unix-like system with a shell, a network and a web server.</a>
 <a href="/filesystem/"><strong>How files are kept</strong> Why pulling the plug never leaves trylobite's files half written.</a>
+<a href="/try/"><strong>Try it</strong> Boot trylobite in your browser and type at its shell, with nothing to install.</a>
 </div>

@@ -11,8 +11,9 @@ counts in threes.</p>
 trylobite runs on [detrytus](/detrytus/), a [balanced-ternary](/) machine.
 It has processes, a filesystem, a shell with pipes and job control, a
 network stack, `ssh`, a `vi`, and about sixty programs. detrytus doesn't
-exist in silicon, so you boot trylobite in the emulator on your own
-computer, in a few minutes, with no special hardware and no root access.
+exist in silicon, so you boot trylobite in detrytus's emulator: [in your
+browser](/try/), or on your own computer in a few minutes, with no special
+hardware and no root access.
 
 The name is *trilobite* with a *tryte* in it: an ancient sea creature,
 living among the detritus.
@@ -36,23 +37,6 @@ living among the detritus.
 - **Use several cores.** Up to nine, which can be added and removed while
   it runs.
 
-## Try it
-
-You need [rustup](https://rustup.rs) (Rust 1.97 or later), Python 3 and
-`make`.
-
-```sh
-git clone https://github.com/sgaduuw/trylobite
-cd trylobite
-tools/install-detrytus
-make
-make run
-```
-
-The first `make` compiles every program and takes a few minutes. You then
-get the boot messages and a `$` prompt: try `ls`, `hello | upper`, `ps`,
-`rmandel` or `vi notes`. `exit` powers the machine off.
-
 ## How it works
 
 trylobite is a **microkernel**. The kernel itself only runs processes,
@@ -72,14 +56,34 @@ it:
 
 - **−1 is an ordinary number**, so no system call uses it to mean "failed".
   Errors are negative numbers with names.
-- **Flags are trits.** Options that Unix combines as bits add up as powers
-  of three instead.
+- **Flags are trits.** Options that Unix combines as bits [add up as
+  powers of three](/filesystem/#options) instead.
 - **The kernel lives at negative addresses** and programs at positive ones.
   The nine cores are numbered −4 to +4.
 
 The kernel is partly detrytus assembly and partly Rust, and every program
 on the disk is Rust, translated from the compiler's intermediate code to
 detrytus machine code by detrytus's own tools.
+
+## Try it
+
+The quickest way is [in your browser](/try/): it boots in a few seconds,
+with nothing to install.
+
+To run it on your own computer instead, you need
+[rustup](https://rustup.rs) (Rust 1.97 or later), Python 3 and `make`.
+
+```sh
+git clone https://github.com/sgaduuw/trylobite
+cd trylobite
+tools/install-detrytus
+make
+make run
+```
+
+The first `make` compiles every program and takes a few minutes. You then
+get the boot messages and a `$` prompt: try `ls`, `hello | upper`, `ps`,
+`rmandel` or `vi notes`. `exit` powers the machine off.
 
 ## Read more
 
@@ -90,3 +94,10 @@ system call in
 [`docs/kernel.md`](https://github.com/sgaduuw/trylobite/blob/main/docs/kernel.md),
 and the disk format in
 [`docs/filesystem.md`](https://github.com/sgaduuw/trylobite/blob/main/docs/filesystem.md).
+
+## Where to go next
+
+<div class="next">
+<a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of trylobite: how its copy-on-write filesystem survives a sudden power cut.</a>
+<a href="/try/"><strong>Try it</strong> Boot trylobite in your browser and type at its shell.</a>
+</div>
