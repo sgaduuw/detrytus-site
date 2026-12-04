@@ -1,0 +1,6 @@
+/out/
+/site.img
+/site.img.tmp
+/.venv/
+__pycache__/
+.DS_Store

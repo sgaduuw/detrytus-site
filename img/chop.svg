@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236">
+  <!-- Truncation rounds: +0-+ (25) -> +0- x3 (24, nearest 3) -> +0 x9 (27, nearest 9). -->
+  <g text-anchor="middle">
+    <!-- Row 1: 25 -->
+    <rect class="panel" x="26" y="16" width="48" height="50" rx="7"/>
+    <rect class="panel" x="82" y="16" width="48" height="50" rx="7"/>
+    <rect class="panel" x="138" y="16" width="48" height="50" rx="7"/>
+    <rect class="panel" x="194" y="16" width="48" height="50" rx="7"/>
+    <text class="plus mono" x="50" y="52" font-size="30" font-weight="700">+</text>
+    <text class="zero mono" x="106" y="52" font-size="30" font-weight="700">0</text>
+    <text class="minus mono" x="162" y="52" font-size="30" font-weight="700">&#8722;</text>
+    <text class="plus mono" x="218" y="52" font-size="30" font-weight="700">+</text>
+
+    <!-- Row 2: chop one trit -->
+    <rect class="panel" x="26" y="92" width="48" height="50" rx="7"/>
+    <rect class="panel" x="82" y="92" width="48" height="50" rx="7"/>
+    <rect class="panel" x="138" y="92" width="48" height="50" rx="7"/>
+    <rect class="rule" x="194" y="92" width="48" height="50" rx="7" stroke-width="2" stroke-dasharray="5 4"/>
+    <text class="plus mono" x="50" y="128" font-size="30" font-weight="700">+</text>
+    <text class="zero mono" x="106" y="128" font-size="30" font-weight="700">0</text>
+    <text class="minus mono" x="162" y="128" font-size="30" font-weight="700">&#8722;</text>
+
+    <!-- Row 3: chop two trits -->
+    <rect class="panel" x="26" y="168" width="48" height="50" rx="7"/>
+    <rect class="panel" x="82" y="168" width="48" height="50" rx="7"/>
+    <rect class="rule" x="138" y="168" width="48" height="50" rx="7" stroke-width="2" stroke-dasharray="5 4"/>
+    <rect class="rule" x="194" y="168" width="48" height="50" rx="7" stroke-width="2" stroke-dasharray="5 4"/>
+    <text class="plus mono" x="50" y="204" font-size="30" font-weight="700">+</text>
+    <text class="zero mono" x="106" y="204" font-size="30" font-weight="700">0</text>
+  </g>
+  <g>
+    <text class="ink" x="262" y="49" font-size="22" font-weight="700">25</text>
+    <text class="ink" x="262" y="125" font-size="22" font-weight="700">24</text>
+    <text class="muted" x="300" y="125" font-size="15">the nearest 3</text>
+    <text class="ink" x="262" y="201" font-size="22" font-weight="700">27</text>
+    <text class="muted" x="300" y="201" font-size="15">the nearest 9</text>
+  </g>
+</svg>

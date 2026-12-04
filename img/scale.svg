@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290">
+  <!-- A balanced scale. Left pan: the parcel and the 3 (it counts against).
+       Right pan: the 9 and the 1 (they count for). 9 + 1 - 3 = 7. -->
+  <!-- Stand -->
+  <path class="line" d="M240 70V214" stroke-width="5" stroke-linecap="round"/>
+  <rect class="ink" x="196" y="212" width="88" height="10" rx="4"/>
+  <!-- Beam and pivot -->
+  <path class="line" d="M80 70H400" stroke-width="6" stroke-linecap="round"/>
+  <circle class="ink" cx="240" cy="70" r="8"/>
+  <!-- Hangers, drawn before what sits in the pans -->
+  <path class="line-muted" d="M110 72L62 162M110 72L158 162M370 72L322 162M370 72L418 162" stroke-width="2"/>
+  <!-- Pans -->
+  <path class="panel" d="M52 162H168Q110 192 52 162Z"/>
+  <path class="line" d="M52 162H168Q110 192 52 162Z" stroke-width="2.5" stroke-linejoin="round"/>
+  <path class="panel" d="M312 162H428Q370 192 312 162Z"/>
+  <path class="line" d="M312 162H428Q370 192 312 162Z" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Left pan: the parcel -->
+  <rect class="paper" x="66" y="112" width="50" height="50" rx="4"/>
+  <rect class="line" x="66" y="112" width="50" height="50" rx="4" stroke-width="2.5"/>
+  <path class="line-muted" d="M91 112V162M66 130H116" stroke-width="2"/>
+  <text class="ink" x="91" y="155" font-size="18" font-weight="700" text-anchor="middle">?</text>
+  <!-- Left pan: weight 3 -->
+  <path class="minus-line" d="M130 134a8 8 0 0 1 16 0" stroke-width="3"/>
+  <rect class="minus" x="124" y="134" width="28" height="28" rx="6"/>
+  <text class="paper" x="138" y="154" font-size="16" font-weight="700" text-anchor="middle">3</text>
+  <!-- Right pan: weight 9 -->
+  <path class="plus-line" d="M342 118a10 10 0 0 1 20 0" stroke-width="3.5"/>
+  <rect class="plus" x="332" y="118" width="40" height="44" rx="7"/>
+  <text class="paper" x="352" y="146" font-size="19" font-weight="700" text-anchor="middle">9</text>
+  <!-- Right pan: weight 1 -->
+  <path class="plus-line" d="M385 146a6 6 0 0 1 12 0" stroke-width="2.5"/>
+  <rect class="plus" x="380" y="146" width="22" height="16" rx="4"/>
+  <text class="paper" x="391" y="159" font-size="12" font-weight="700" text-anchor="middle">1</text>
+  <!-- What the picture says -->
+  <text class="ink" x="240" y="252" font-size="17" text-anchor="middle">parcel + <tspan class="minus" font-weight="700">3</tspan>  balances  <tspan class="plus" font-weight="700">9</tspan> + <tspan class="plus" font-weight="700">1</tspan></text>
+  <text class="muted" x="240" y="278" font-size="16" text-anchor="middle">so the parcel weighs 9 + 1 &#8722; 3 = 7</text>
+</svg>

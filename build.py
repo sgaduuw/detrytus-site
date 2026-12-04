@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Render content/*.md into a static site in out/ (or the directory given).
+
+content/index.md becomes out/index.html and content/NAME.md becomes
+out/NAME/index.html, so every page has a clean URL ending in a slash.
+static/ is copied as is.
+
+An image written ![alt](img/NAME.svg "caption") is inlined as an <svg>
+in a <figure>, rather than linked. Two reasons, both about where the site
+is served from: trylobite's httpd answers one connection at a time, so
+one request per page beats five, and an inlined SVG takes its colours
+from the page's stylesheet, so the illustrations follow light and dark
+mode with the text.
+"""
+
+import html
+import re
+import shutil
+import sys
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).parent
+NAV = [("/", "Counting in threes"), ("/detrytus/", "detrytus"), ("/trylobite/", "trylobite")]
+
+PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+<a class="brand" href="/"><span class="glyphs" aria-hidden="true">+0&minus;</span> detrytus</a>
+<nav>{nav}</nav>
+</header>
+<main>
+{body}
+</main>
+<footer class="site">
+<p>This page was served by <a href="/trylobite/">trylobite</a>'s web server, running on
+<a href="/detrytus/">detrytus</a>, a balanced-ternary computer that exists only as a
+specification and an emulator.</p>
+</footer>
+</body>
+</html>
+"""
+
+FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
+IMG = re.compile(r"<p>\s*(<img [^>]*>)\s*</p>|(<img [^>]*>)")
+ATTR = re.compile(r'(\w+)="([^"]*)"')
+SVG_HEAD = re.compile(r"\A(?:<\?xml[^>]*>\s*)?<svg\b")
+
+
+def front_matter(text: str) -> tuple[dict[str, str], str]:
+    """Split `key: value` lines between --- fences from the Markdown."""
+    match = FRONT.match(text)
+    if not match:
+        sys.exit("every page needs a front matter block with a title")
+    meta = {}
+    for line in match.group(1).splitlines():
+        key, _, value = line.partition(":")
+        meta[key.strip()] = value.strip()
+    return meta, text[match.end() :]
+
+
+def inline_svg(match: re.Match) -> str:
+    tag = match.group(1) or match.group(2)
+    attrs = {k: html.unescape(v) for k, v in ATTR.findall(tag)}
+    src = attrs.get("src", "")
+    if not src.endswith(".svg"):
+        return match.group(0)
+    svg = (ROOT / src).read_text(encoding="utf-8").strip()
+    if not SVG_HEAD.match(svg):
+        sys.exit(f"{src}: not an SVG file")
+    alt = html.escape(attrs.get("alt", ""), quote=True)
+    svg = SVG_HEAD.sub(f'<svg role="img" aria-label="{alt}"', svg, count=1)
+    caption = attrs.get("title")
+    figcaption = f"\n<figcaption>{html.escape(caption)}</figcaption>" if caption else ""
+    return f'<figure class="illustration">\n{svg}{figcaption}\n</figure>'
+
+
+def render(path: Path) -> tuple[str, str]:
+    """The page's URL path and its HTML."""
+    meta, text = front_matter(path.read_text(encoding="utf-8"))
+    body = markdown.markdown(text, extensions=["tables", "attr_list", "fenced_code", "md_in_html"])
+    body = IMG.sub(inline_svg, body)
+    url = "/" if path.stem == "index" else f"/{path.stem}/"
+    current = ' aria-current="page"'
+    nav = "".join(
+        f'<a href="{href}"{current if href == url else ""}>{label}</a>' for href, label in NAV
+    )
+    page = PAGE.format(
+        title=html.escape(meta["title"]),
+        description=html.escape(meta.get("description", ""), quote=True),
+        nav=nav,
+        body=body,
+    )
+    return url, page
+
+
+def main() -> None:
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out"
+    if out.exists():
+        shutil.rmtree(out)
+    shutil.copytree(ROOT / "static", out)
+    for path in sorted((ROOT / "content").glob("*.md")):
+        url, page = render(path)
+        target = out / url.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page, encoding="utf-8")
+        print(f"{url} -> {target.relative_to(out)} ({target.stat().st_size} bytes)")
+
+
+if __name__ == "__main__":
+    main()

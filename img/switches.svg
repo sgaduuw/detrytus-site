@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 214">
+  <!-- Three switches, left to right: down (-1), middle (0), up (+1). -->
+  <g>
+    <rect class="panel" x="82" y="24" width="36" height="120" rx="18"/>
+    <rect class="line" x="82" y="24" width="36" height="120" rx="18" stroke-width="2"/>
+    <path class="line-muted" d="M66 44h8M66 84h8M66 124h8" stroke-width="2" stroke-linecap="round"/>
+    <circle class="minus" cx="100" cy="124" r="15"/>
+    <text class="minus" x="100" y="180" font-size="30" font-weight="700" text-anchor="middle">&#8722;1</text>
+    <text class="muted" x="100" y="204" font-size="15" text-anchor="middle">down</text>
+  </g>
+  <g>
+    <rect class="panel" x="222" y="24" width="36" height="120" rx="18"/>
+    <rect class="line" x="222" y="24" width="36" height="120" rx="18" stroke-width="2"/>
+    <path class="line-muted" d="M206 44h8M206 84h8M206 124h8" stroke-width="2" stroke-linecap="round"/>
+    <circle class="zero" cx="240" cy="84" r="15"/>
+    <text class="zero" x="240" y="180" font-size="30" font-weight="700" text-anchor="middle">0</text>
+    <text class="muted" x="240" y="204" font-size="15" text-anchor="middle">middle</text>
+  </g>
+  <g>
+    <rect class="panel" x="362" y="24" width="36" height="120" rx="18"/>
+    <rect class="line" x="362" y="24" width="36" height="120" rx="18" stroke-width="2"/>
+    <path class="line-muted" d="M346 44h8M346 84h8M346 124h8" stroke-width="2" stroke-linecap="round"/>
+    <circle class="plus" cx="380" cy="44" r="15"/>
+    <text class="plus" x="380" y="180" font-size="30" font-weight="700" text-anchor="middle">+1</text>
+    <text class="muted" x="380" y="204" font-size="15" text-anchor="middle">up</text>
+  </g>
+</svg>
