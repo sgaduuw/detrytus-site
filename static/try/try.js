@@ -15,7 +15,14 @@
 "use strict";
 
 (() => {
-  const BUDGET = 3_000_000; // steps per turn
+  const HARTS = 3; // as `detrytus run --harts 3`
+  // Steps per turn adapt so that a busy turn takes about TURN_MS, leaving
+  // the rest of a 60 Hz frame to the page: how many steps fit depends on
+  // the reader's machine, and a step is a round of every running hart.
+  const TURN_MS = 12;
+  const MIN_BUDGET = 10_000;
+  const MAX_BUDGET = 3_000_000;
+  let budget = 200_000;
   const status = document.getElementById("try-status");
   const button = document.getElementById("try-boot");
   const holder = document.getElementById("try-terminal");
@@ -38,7 +45,7 @@
   let terminal = null;
   let started = 0; // performance.now() at boot
   let state = "off"; // off, running, done
-  let wake = null; // the pending frame or timer
+  let wake = null; // a pending frame's id, "soon" for a message, or null
 
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
@@ -54,17 +61,35 @@
     return decoder.decode(new Uint8Array(wasm.memory.buffer, at, len));
   }
 
+  // Busy turns follow one another through a message channel rather than
+  // setTimeout(0), which browsers hold back to 4 ms once timeouts nest.
+  const channel = new MessageChannel();
+  channel.port1.onmessage = () => {
+    if (wake !== "soon") return;
+    wake = null;
+    turn();
+  };
+
   function schedule(soon) {
     if (wake !== null) return;
-    wake = soon
-      ? setTimeout(() => { wake = null; turn(); }, 0)
-      : requestAnimationFrame(() => { wake = null; turn(); });
+    if (soon) {
+      wake = "soon";
+      channel.port2.postMessage(0);
+    } else {
+      wake = requestAnimationFrame(() => { wake = null; turn(); });
+    }
   }
 
   function turn() {
     if (state !== "running") return;
     const now = performance.now();
-    const result = wasm.run(Date.now() * 1000, (now - started) * 1e6, BUDGET);
+    const result = wasm.run(Date.now() * 1000, (now - started) * 1e6, budget);
+    if (result === 0) {
+      // Only a turn that used its whole budget says how fast steps go.
+      const took = Math.max(performance.now() - now, 0.5);
+      const next = budget * Math.min(TURN_MS / took, 2);
+      budget = Math.round(Math.min(MAX_BUDGET, Math.max(MIN_BUDGET, next)));
+    }
     // The console's newlines are bare; a terminal wants a carriage return too.
     const text = output();
     if (text) terminal.write(text.replace(/\r?\n/g, "\r\n"));
@@ -93,9 +118,8 @@
     if (!text) return;
     put(encoder.encode(text));
     wasm.feed();
-    if (wake !== null) {
+    if (typeof wake === "number") {
       cancelAnimationFrame(wake);
-      clearTimeout(wake);
       wake = null;
     }
     schedule(true);
@@ -130,7 +154,7 @@
       }
       put(disk);
       const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-      if (wasm.boot(seed) !== 0) throw new Error(output());
+      if (wasm.boot(seed, HARTS) !== 0) throw new Error(output());
       wasm.resize(terminal.rows, terminal.cols);
       started = performance.now();
       state = "running";
