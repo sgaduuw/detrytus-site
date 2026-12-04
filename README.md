@@ -20,6 +20,7 @@ emulator, behind a caching proxy.
 | `Makefile` | builds the site, a trylobite disk serving it, and boots that disk |
 | `Dockerfile`, `entrypoint.sh` | the container image that serves the site (see Container) |
 | `trylobite.rev` | the trylobite commit the image's disk is built from |
+| `detrytus-wasm.rev` | the detrytus commit the `/try/` page's WebAssembly module is built from |
 
 ## Building
 
@@ -61,6 +62,13 @@ files are on the disk.
 `.github/workflows/image.yml` builds it for every pull request and, on a
 push to main, publishes it as `ghcr.io/sgaduuw/detrytus-site`, tagged
 `latest` and with the short commit sha.
+
+`.github/workflows/follow.yml` keeps both revs at upstream `main`. Daily,
+by hand, or on a `repository_dispatch` of type `upstream`, it points
+`trylobite.rev` at trylobite's `main` and `detrytus-wasm.rev` at detrytus's
+`main`, and when either moved, commits that to `main` and starts the image
+build. The detrytus that serves the site still moves only when trylobite
+pins a new one. To hold the site at a commit, disable the workflow.
 
 ```sh
 docker build -t detrytus-site .
