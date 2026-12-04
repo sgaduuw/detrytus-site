@@ -18,6 +18,8 @@ emulator, behind a caching proxy.
 | `static/` | copied as is: the stylesheet and the favicon |
 | `build.py` | renders `content/` into `out/` |
 | `Makefile` | builds the site, a trylobite disk serving it, and boots that disk |
+| `Dockerfile`, `entrypoint.sh` | the container image that serves the site (see Container) |
+| `trylobite.rev` | the trylobite commit the image's disk is built from |
 
 ## Building
 
@@ -33,6 +35,42 @@ make run        # boot it; the site is on http://localhost:8080/
 
 `make run` keeps the console attached. `exit` at the trylobite prompt, or
 Ctrl-], stops the machine.
+
+## Container
+
+The `Dockerfile` builds an image that boots the site's disk and serves it
+on container port 80: detrytus, `site.img` and `entrypoint.sh`, on Debian
+slim, for linux/amd64. Its build stage makes the disk as `make disk` does,
+from the trylobite commit in `trylobite.rev`, with the detrytus that
+commit's own `detrytus.rev` names, so the two always match. To move to a
+newer trylobite, put its commit in `trylobite.rev`, check `make disk` and
+`make run` against a checkout at that commit, and commit the change.
+
+`.github/workflows/image.yml` builds it for every pull request and, on a
+push to main, publishes it as `ghcr.io/sgaduuw/detrytus-site`, tagged
+`latest` and with the short commit sha.
+
+```sh
+docker build -t detrytus-site .
+docker run --init -p 8080:80 detrytus-site    # http://localhost:8080/
+```
+
+The entrypoint does three things that are not obvious:
+
+- It boots a fresh copy of the image's disk at every start, so a restart
+  always runs the same known disk. The machine writes to its disk (access
+  times, at least); a restart forgets that.
+- It keeps the console's input open. trylobite starts a shell on the
+  console, and that shell exits at end of input, which powers the machine
+  off. A container's stdin is `/dev/null`, so detrytus reads a FIFO that
+  never ends instead. The console's output is the container's log.
+- It relays port 80 to detrytus with socat. detrytus' `--forward` listens
+  on 127.0.0.1 only, which a published port does not reach. If the relay
+  ends, the machine is stopped too, so the container exits.
+
+Run it with an init (`--init`, or `RunInit=true` in a quadlet): detrytus
+has no SIGTERM handler, so as PID 1 it would ignore a stop and wait for
+the kill.
 
 ## Writing
 
