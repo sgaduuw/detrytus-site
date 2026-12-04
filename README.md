@@ -49,3 +49,11 @@ Ctrl-], stops the machine.
 - Links between pages are root-relative (`/detrytus/`), so the site works
   under any host name.
 - No em dashes.
+
+## License
+
+The content (the text in `content/`, the illustrations in `img/` and
+`static/favicon.svg`, and the pages built from them) is
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), see
+[`LICENSE-CONTENT`](LICENSE-CONTENT). The code (`build.py`, the
+`Makefile`, `static/style.css`) is MIT, see [`LICENSE`](LICENSE).

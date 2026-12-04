@@ -46,6 +46,9 @@ PAGE = """<!doctype html>
 <p>This page was served by <a href="/trylobite/">trylobite</a>'s web server, running on
 <a href="/detrytus/">detrytus</a>, a balanced-ternary computer that exists only as a
 specification and an emulator.</p>
+<p>Text and illustrations are
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>;
+<a href="https://github.com/sgaduuw/detrytus-site">the site's source</a> is MIT.</p>
 </footer>
 </body>
 </html>
