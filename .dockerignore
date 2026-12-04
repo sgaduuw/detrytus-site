@@ -1,0 +1,7 @@
+.git
+.claude
+.venv
+.ruff_cache
+out
+site.img
+site.img.tmp
