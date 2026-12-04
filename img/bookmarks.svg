@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 214">
+  <!-- The two bookmarks (superblocks), written in turn, across one change:
+       before, while writing, after. -->
+  <g font-size="14" font-weight="700">
+    <text class="ink" x="10" y="22">1. Before</text>
+    <text class="ink" x="170" y="22">2. Writing</text>
+    <text class="ink" x="330" y="22">3. After</text>
+  </g>
+
+  <!-- Column 1 -->
+  <path class="ink" d="M14 42h26v32l-13 -8l-13 8z"/>
+  <text class="paper" x="27" y="60" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <path class="line-muted" stroke-width="2" d="M48 58h30M72 53l6 5l-6 5" fill="none"/>
+  <path class="ink" d="M100 44l-17 26h34z"/>
+  <text class="ink" x="124" y="64" font-size="14" font-weight="700">v4</text>
+
+  <path class="ink" d="M14 98h26v32l-13 -8l-13 8z"/>
+  <text class="paper" x="27" y="116" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <path class="line-muted" stroke-width="2" d="M48 114h30M72 109l6 5l-6 5" fill="none"/>
+  <path class="muted" d="M100 100l-17 26h34z"/>
+  <text class="muted" x="124" y="120" font-size="14">v3</text>
+
+  <!-- Column 2 -->
+  <path class="ink" d="M174 42h26v32l-13 -8l-13 8z"/>
+  <text class="paper" x="187" y="60" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <path class="line-muted" stroke-width="2" d="M208 58h30M232 53l6 5l-6 5" fill="none"/>
+  <path class="ink" d="M260 44l-17 26h34z"/>
+  <text class="ink" x="284" y="64" font-size="14" font-weight="700">v4</text>
+
+  <path class="plus-line" stroke-width="2" stroke-dasharray="4 3" d="M174 98h26v32l-13 -8l-13 8z"/>
+  <text class="plus" x="187" y="116" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <path class="plus-line" stroke-width="2" stroke-dasharray="4 3" d="M260 100l-17 26h34z"/>
+  <text class="plus" x="284" y="120" font-size="14" font-weight="700">v5</text>
+
+  <!-- Column 3 -->
+  <path class="muted" d="M334 42h26v32l-13 -8l-13 8z"/>
+  <text class="paper" x="347" y="60" font-size="13" font-weight="700" text-anchor="middle">0</text>
+  <path class="line-muted" stroke-width="2" d="M368 58h30M392 53l6 5l-6 5" fill="none"/>
+  <path class="muted" d="M420 44l-17 26h34z"/>
+  <text class="muted" x="444" y="64" font-size="14">v4</text>
+
+  <path class="plus" d="M334 98h26v32l-13 -8l-13 8z"/>
+  <text class="paper" x="347" y="116" font-size="13" font-weight="700" text-anchor="middle">1</text>
+  <path class="plus-line" stroke-width="2" d="M368 114h30M392 109l6 5l-6 5" fill="none"/>
+  <path class="plus" d="M420 100l-17 26h34z"/>
+  <text class="plus" x="444" y="120" font-size="14" font-weight="700">v5</text>
+
+  <!-- Notes -->
+  <g font-size="12.5">
+    <text class="muted" x="10" y="164">bookmark 0 is the</text>
+    <text class="muted" x="10" y="180">newest: it finds v4</text>
+    <text class="muted" x="170" y="164">a power cut now still</text>
+    <text class="muted" x="170" y="180">leaves 0 and v4 whole</text>
+    <text class="muted" x="330" y="164">1 is the newest now;</text>
+    <text class="muted" x="330" y="180">0 and v4 are the</text>
+    <text class="muted" x="330" y="196">spare, just in case</text>
+  </g>
+</svg>

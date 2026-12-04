@@ -161,4 +161,5 @@ trylobite, which is what sent you this page.
 <div class="next">
 <a href="/detrytus/"><strong>detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
 <a href="/trylobite/"><strong>trylobite</strong> The operating system: a Unix-like system with a shell, a network and a web server.</a>
+<a href="/filesystem/"><strong>How files are kept</strong> Why pulling the plug never leaves trylobite's files half written.</a>
 </div>

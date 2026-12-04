@@ -22,7 +22,12 @@ from pathlib import Path
 import markdown
 
 ROOT = Path(__file__).parent
-NAV = [("/", "Counting in threes"), ("/detrytus/", "detrytus"), ("/trylobite/", "trylobite")]
+NAV = [
+    ("/", "Counting in threes"),
+    ("/detrytus/", "detrytus"),
+    ("/trylobite/", "trylobite"),
+    ("/filesystem/", "Files"),
+]
 
 PAGE = """<!doctype html>
 <html lang="en">

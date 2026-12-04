@@ -26,7 +26,9 @@ living among the detritus.
   `ps`, `top`, `kill`, `df`, a `vi` editor, and toys like `rmandel`, which
   draws the Mandelbrot set.
 - **Keep files.** Files live on a disk image, in a copy-on-write filesystem
-  with owners, permissions and timestamps.
+  with owners, permissions and timestamps, which a power cut can never
+  leave half written. [How it keeps your files](/filesystem/) explains
+  how.
 - **Go online.** `ping`, `nc`, `host`, an NTP client that sets the clock,
   and a web server. The page you are reading came from that web server.
 - **Log in remotely.** `sshd` works with ordinary OpenSSH, so you can `ssh`

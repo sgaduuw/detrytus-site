@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 246">
+  <!-- The catalogue: a top page saying which page holds which part, and
+       three pages of cards in order, each file's cards together. -->
+  <!-- Top page -->
+  <rect class="panel" x="140" y="10" width="200" height="74" rx="8"/>
+  <rect class="plus-line" x="140" y="10" width="200" height="74" rx="8" stroke-width="2.5"/>
+  <text class="plus" x="240" y="30" font-size="13" font-weight="700" text-anchor="middle">top page</text>
+  <g class="ink" font-size="12">
+    <text x="156" y="50">/ and its names</text><text x="324" y="50" text-anchor="end">&#8594; page A</text>
+    <text x="156" y="64">bin and its names</text><text x="324" y="64" text-anchor="end">&#8594; page B</text>
+    <text x="156" y="78">notes.txt</text><text x="324" y="78" text-anchor="end">&#8594; page C</text>
+  </g>
+  <!-- Links -->
+  <path class="line-muted" stroke-width="2" fill="none" d="M190 84L82 116M240 84V116M290 84L398 116"/>
+  <!-- Page A -->
+  <rect class="panel" x="8" y="116" width="148" height="118" rx="8"/>
+  <rect class="line" x="8" y="116" width="148" height="118" rx="8" stroke-width="2"/>
+  <text class="muted" x="20" y="134" font-size="12" font-weight="700">page A</text>
+  <rect class="paper" x="16" y="142" width="132" height="24" rx="4"/>
+  <rect class="paper" x="16" y="171" width="132" height="24" rx="4"/>
+  <rect class="paper" x="16" y="200" width="132" height="24" rx="4"/>
+  <g class="ink" font-size="11.5"><text x="24" y="158">/ is a folder</text><text x="24" y="187">/ holds: bin</text><text x="24" y="216">/ holds: notes.txt</text></g>
+  <!-- Page B -->
+  <rect class="panel" x="166" y="116" width="148" height="118" rx="8"/>
+  <rect class="line" x="166" y="116" width="148" height="118" rx="8" stroke-width="2"/>
+  <text class="muted" x="178" y="134" font-size="12" font-weight="700">page B</text>
+  <rect class="paper" x="174" y="142" width="132" height="24" rx="4"/>
+  <rect class="paper" x="174" y="171" width="132" height="24" rx="4"/>
+  <rect class="paper" x="174" y="200" width="132" height="24" rx="4"/>
+  <g class="ink" font-size="11.5"><text x="182" y="158">bin is a folder</text><text x="182" y="187">bin holds: ls</text><text x="182" y="216">bin holds: vi</text></g>
+  <!-- Page C -->
+  <rect class="panel" x="324" y="116" width="148" height="118" rx="8"/>
+  <rect class="line" x="324" y="116" width="148" height="118" rx="8" stroke-width="2"/>
+  <text class="muted" x="336" y="134" font-size="12" font-weight="700">page C</text>
+  <rect class="paper" x="332" y="142" width="132" height="24" rx="4"/>
+  <rect class="paper" x="332" y="171" width="132" height="24" rx="4"/>
+  <rect class="paper" x="332" y="200" width="132" height="24" rx="4"/>
+  <g class="ink" font-size="11.5"><text x="340" y="158">notes.txt is a file</text><text x="340" y="187">owner, times, size</text><text x="340" y="216">where its text is</text></g>
+</svg>
