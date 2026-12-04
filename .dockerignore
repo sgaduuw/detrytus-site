@@ -5,3 +5,5 @@
 out
 site.img
 site.img.tmp
+static/try/*.gz
+try.img.tmp
