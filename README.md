@@ -33,6 +33,12 @@ make disk       # site.img: trylobite with httpd serving out/
 make run        # boot it; the site is on http://localhost:8080/
 ```
 
+`make try` builds what the `/try/` page boots in the reader's browser:
+detrytus's WebAssembly module (from a detrytus checkout next to this one,
+or `DETRYTUS=path`; needs `rustup target add wasm32-unknown-unknown`)
+and a trylobite disk, both gzipped, in `static/try/`. They are build
+output, not in git. Without them the page shows but cannot boot.
+
 `make run` keeps the console attached. `exit` at the trylobite prompt, or
 Ctrl-], stops the machine.
 

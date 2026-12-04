@@ -1,18 +1,20 @@
 # make            render the site into out/
 # make disk       a trylobite disk image (site.img) that serves it
 # make run        boot that disk, the site on http://localhost:8080/
+# make try        the /try/ page's emulator and disk, in static/try/
 #
 # TRYLOBITE is a trylobite checkout. Its own build makes the disk, with
 # httpd and dhcp enabled (no sshd: only port 80 is forwarded), and then
 # `tools/fs.py www` puts out/ in /var/www over its placeholder index.html.
 
 TRYLOBITE ?= ../trylobite
+DETRYTUS ?= ../detrytus
 PORT ?= 8080
 BLOCKS ?= 243
 
 SOURCES := build.py $(wildcard content/*.md img/*.svg static/*)
 
-.PHONY: all disk run check clean
+.PHONY: all disk run try check clean
 all: out/index.html
 
 out/index.html: $(SOURCES)
@@ -24,6 +26,22 @@ site.img: out/index.html
 	$(TRYLOBITE)/tools/fs.py www $@.tmp out
 	mv $@.tmp $@
 
+# /try/: detrytus's rust/wasm module, and a trylobite disk with no
+# services that want a network (the browser's machine has none). Both
+# gzipped; the page unpacks them. Needs the wasm32-unknown-unknown target.
+try: static/try/detrytus.wasm.gz static/try/disk.img.gz
+
+static/try/detrytus.wasm.gz: FORCE
+	cargo build --manifest-path $(DETRYTUS)/Cargo.toml --release -p detrytus-wasm --target wasm32-unknown-unknown
+	gzip -9cn $(DETRYTUS)/target/wasm32-unknown-unknown/release/detrytus_wasm.wasm > $@
+
+static/try/disk.img.gz: FORCE
+	$(MAKE) -C $(TRYLOBITE) DISK=$(abspath try.img.tmp) BLOCKS=$(BLOCKS) ENABLED="" $(abspath try.img.tmp)
+	gzip -9cn try.img.tmp > $@
+	rm -f try.img.tmp
+
+FORCE:
+
 run: site.img
 	detrytus run --live --net user --forward $(PORT):80 --disk site.img
 
@@ -32,4 +50,4 @@ check:
 	uv run ruff format --check build.py
 
 clean:
-	rm -rf out site.img site.img.tmp
+	rm -rf out site.img site.img.tmp try.img.tmp static/try/*.gz

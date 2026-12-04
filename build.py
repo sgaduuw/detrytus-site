@@ -27,6 +27,7 @@ NAV = [
     ("/detrytus/", "detrytus"),
     ("/trylobite/", "trylobite"),
     ("/filesystem/", "Files"),
+    ("/try/", "Try it"),
 ]
 
 PAGE = """<!doctype html>
