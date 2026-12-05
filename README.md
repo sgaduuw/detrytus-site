@@ -16,7 +16,7 @@ emulator, behind a caching proxy.
 | `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/` |
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
 | `static/` | copied as is: the stylesheet and the favicon |
-| `build.py` | renders `content/` into `out/` |
+| `build.py` | renders `content/` into `out/`, with `sitemap.xml` and `robots.txt` |
 | `Makefile` | builds the site, a trylobite disk serving it, and boots that disk |
 | `Dockerfile`, `entrypoint.sh` | the container image that serves the site (see Container) |
 | `trylobite.rev` | the trylobite commit the image's disk is built from |
