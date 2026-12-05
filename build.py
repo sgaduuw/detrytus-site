@@ -3,7 +3,8 @@
 
 content/index.md becomes out/index.html and content/NAME.md becomes
 out/NAME/index.html, so every page has a clean URL ending in a slash.
-static/ is copied as is.
+static/ is copied as is. sitemap.xml lists every page, and robots.txt
+allows everything and points at the sitemap.
 
 An image written ![alt](img/NAME.svg "caption") is inlined as an <svg>
 in a <figure>, rather than linked. Two reasons, both about where the site
@@ -131,17 +132,40 @@ def render(path: Path) -> tuple[str, str]:
     return url, page
 
 
+def sitemap(urls: list[str]) -> str:
+    """Every page's absolute URL, in the sitemaps.org format. No lastmod:
+    the image builds without git history, and a guessed date is worse than
+    none."""
+    # In the nav's order, which is the order the site is read in.
+    order = [href for href, _ in NAV]
+    urls = sorted(urls, key=lambda u: order.index(u) if u in order else len(order))
+    entries = "".join(f"<url><loc>{html.escape(SITE_URL + url)}</loc></url>\n" for url in urls)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}</urlset>\n"
+    )
+
+
+def robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n"
+
+
 def main() -> None:
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "out"
     if out.exists():
         shutil.rmtree(out)
     shutil.copytree(ROOT / "static", out)
+    urls = []
     for path in sorted((ROOT / "content").glob("*.md")):
         url, page = render(path)
         target = out / url.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         print(f"{url} -> {target.relative_to(out)} ({target.stat().st_size} bytes)")
+        urls.append(url)
+    (out / "sitemap.xml").write_text(sitemap(urls), encoding="utf-8")
+    (out / "robots.txt").write_text(robots(), encoding="utf-8")
 
 
 if __name__ == "__main__":
