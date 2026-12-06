@@ -135,8 +135,8 @@ its sum written down in the catalogue.
 - **A little kept in reserve.** A full disk has a nasty problem: deleting
   a file is a change, a change needs new pages, and a full disk has none.
   So trylobite holds a few blocks back (9 on a disk of 243 blocks, never
-  more than 27) that only deleting may use. A full disk can always be
-  emptied again.
+  more than 27) that only changes which free space, such as deleting a
+  file, may use. A full disk can always be emptied again.
 - **Small files live in the catalogue.** A file of up to 2,187 trytes is
   kept right on its card instead of taking a whole block of its own, which
   saves a great deal of space for the many tiny files a system has. The
