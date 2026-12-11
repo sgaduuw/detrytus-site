@@ -44,7 +44,7 @@ worked together to answer:
 Then the page went back the way the request had come: from the disk to the
 files program, to the web server, to the network, to you.
 
-![Your browser and four programs in a row: network, web server, files and disk. The request goes along the row from the browser to the disk, and the page comes back the same way. A bar under the four programs is the kernel, which carries their messages.](img/request.svg "The request goes in, and the page comes back. The kernel is explained below.")
+![Four programs in a row: network, web server, files and disk, with your browser above the first. The request goes from the browser to the network and along the row to the disk, and the page comes back the same way. A bar under the programs is the kernel, which carries their messages.](img/request.svg "The request goes in, and the page comes back. The kernel is explained below.")
 
 (A page can skip most of the trip. Another computer stands in front
 of this one, keeps a copy of a page for a while, and hands that out.)
@@ -62,23 +62,26 @@ gives each its own memory, carries their messages, and keeps track of
 which files they are using. Everything else, even looking after the disk,
 is left to an ordinary program.
 
-An operating system built like this is called a *microkernel*. In many
-others, the disk, the files and the network are all inside the kernel.
+A kernel this small is called a *microkernel*. In many other operating
+systems, the disk, the files and the network are all inside the kernel.
 
 ## Where you can see the threes
 
-A few things look different from an ordinary computer:
+Nothing is binary underneath, so a few things look different from an
+ordinary computer:
 
 - **−1 is just a number.** Programs often ask the kernel to do something,
-  and on many systems the answer −1 means "that failed". Here it is an
-  answer like any other, so a failure has a negative number of its own for
-  each thing that can go wrong, and a name to go with it.
+  and on many systems the answer −1 means "that failed". Here −1 is nothing
+  special: a failure is a negative number with a name, which says what went
+  wrong.
 - **Choices are trits.** Asking for a file can come with extra wishes, such
-  as "make it if it isn't there". Each wish is worth a power of three, and
-  you [add them up](/filesystem/#options) like weights on a scale.
+  as "make it if it isn't there". Each wish has a weight, such as 3, 9 or
+  27, and you [add them up](/filesystem/#options) like the weights on the
+  scale.
 - **The middle is zero.** The kernel's own memory has negative addresses,
-  and a program's has positive ones. A machine can have up to nine
-  processors working side by side, and they are numbered −4 to +4.
+  and a program's has positive ones. Trylobite can share its
+  work among up to nine *processors*, the parts of a machine that follow
+  instructions, and they are numbered −4 to +4.
 
 ## If you know Unix
 
@@ -148,5 +151,5 @@ and the disk format in
 
 <div class="next">
 <a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of Trylobite: how your files survive a sudden power cut.</a>
-<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and type at its shell.</a>
+<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and try its programs.</a>
 </div>
