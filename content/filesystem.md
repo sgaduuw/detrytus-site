@@ -1,11 +1,11 @@
 ---
-title: How trylobite keeps your files: a crash-safe, copy-on-write filesystem
-description: How the trylobite operating system stores files on its disk so that a power cut never leaves them half written, explained with a catalogue, a pair of bookmarks and no jargon.
+title: How Trylobite keeps your files: a crash-safe, copy-on-write filesystem
+description: How the Trylobite operating system stores files on its disk so that a power cut never leaves them half written, explained with a catalogue, a pair of bookmarks and no jargon.
 ---
 
-# How trylobite keeps your files
+# How Trylobite keeps your files
 
-<p class="lede">A gentle tour of trylobite's filesystem: how it remembers
+<p class="lede">A gentle tour of Trylobite's filesystem: how it remembers
 which files exist, what is in them, and why pulling the plug at any moment
 never leaves your files half written.</p>
 
@@ -20,7 +20,7 @@ switched off.
 
 ## A disk is a row of pages
 
-trylobite's disk is divided into *blocks*, which you can think of as
+Trylobite's disk is divided into *blocks*, which you can think of as
 numbered pages. Each block holds 19,683 trytes (that is 3 to the power 9,
 since everything on this machine comes in threes), and a disk can have up
 to 19,683 blocks.
@@ -31,7 +31,7 @@ Some blocks hold what is *in* your files. Others hold the filesystem's
 own *catalogue*, which says what files there are. Blocks 0 and 1 are
 special: they are the *bookmarks* that say where the catalogue starts.
 
-trylobite puts file contents at the start of the disk and the catalogue at
+Trylobite puts file contents at the start of the disk and the catalogue at
 the end, so the two do not get mixed up and files tend to sit in tidy runs
 of neighbouring blocks.
 
@@ -55,18 +55,18 @@ drawers of a card cabinet.
 
 ![A top page listing three ranges: slash and its names on page A, bin and its names on page B, notes.txt on page C. Page A holds the cards: slash is a folder, slash holds bin, slash holds notes.txt. Page B: bin is a folder, bin holds ls, bin holds vi. Page C: notes.txt is a file; its owner, times and size; where its text is.](img/tree.svg "The catalogue: a top page, and pages of cards in order.")
 
-To find a file, trylobite reads the top page, follows it to the right
+To find a file, Trylobite reads the top page, follows it to the right
 page, and reads the cards. However big the disk gets, that is never more
 than a few pages to read. Programmers call this shape a *tree*, with the
 top page as its root, though it grows upside down.
 
 ## Never cross anything out
 
-Here is the most important idea in the whole filesystem. **trylobite never
+Here is the most important idea in the whole filesystem. **Trylobite never
 writes over a page that the disk's catalogue points to.** When something
 changes, it writes the changed page somewhere new instead.
 
-Say you edit `notes.txt` and its card on page C must change. trylobite
+Say you edit `notes.txt` and its card on page C must change. Trylobite
 copies page C to a free block and makes the change in the copy. But the
 top page still points at the old page C, so the top page needs changing
 too, and it gets copied in the same way. Pages A and B did not change, so
@@ -87,7 +87,7 @@ That is the bookmark's job. The bookmark is a single block that says
 "the catalogue's top page is here", and changing it is the very last step
 of any change. Filesystem designers call it the *superblock*.
 
-trylobite keeps *two* bookmarks and writes them in turn: if the last
+Trylobite keeps *two* bookmarks and writes them in turn: if the last
 change wrote bookmark 0, the next one writes bookmark 1. Each bookmark is
 numbered, and when the machine starts it believes whichever is newer.
 
@@ -118,8 +118,8 @@ the sum should be, and the bookmark does the same for the top page.
 
 ![A page records that page 12 should add up to 4721 and page 15 to 3388. Page 12 adds up to 4721: it matches, so it is read. Page 15 adds up to 3390: it differs, so it is treated as damaged and not trusted.](img/checksum.svg "Each page checks the pages below it. (The numbers are made up.)")
 
-When trylobite reads a page, it adds it up and compares. If the numbers
-differ, the page is damaged, and trylobite says so instead of quietly
+When Trylobite reads a page, it adds it up and compares. If the numbers
+differ, the page is damaged, and Trylobite says so instead of quietly
 handing you garbage. If the newest catalogue turns out to be damaged when
 the machine starts, it falls back to the one the other bookmark points at.
 The same check covers the contents of your files: every block of text has
@@ -129,12 +129,12 @@ its sum written down in the catalogue.
 
 - **No list of free space.** Most filesystems keep a separate map of which
   blocks are free, and that map can fall out of step with everything else.
-  trylobite keeps none. When it starts, it walks the catalogue and marks
+  Trylobite keeps none. When it starts, it walks the catalogue and marks
   every block it finds in use, so the free ones are simply the rest. The
   two can never disagree.
 - **A little kept in reserve.** A full disk has a nasty problem: deleting
   a file is a change, a change needs new pages, and a full disk has none.
-  So trylobite holds a few blocks back (9 on a disk of 243 blocks, never
+  So Trylobite holds a few blocks back (9 on a disk of 243 blocks, never
   more than 27) that only changes which free space, such as deleting a
   file, may use. A full disk can always be emptied again.
 - **Small files live in the catalogue.** A file of up to 2,187 trytes is
@@ -154,7 +154,7 @@ bookmarks and sums, would work just as well on a binary computer. Ternary
 shows up in the details instead.
 
 **The sizes are powers of three.** Where a binary filesystem picks sizes
-like 4,096 or 512, trylobite picks the nearest power of three that fits:
+like 4,096 or 512, Trylobite picks the nearest power of three that fits:
 
 | What | How many | As a power of three |
 |---|---:|:---:|
@@ -165,13 +165,13 @@ like 4,096 or 512, trylobite picks the nearest power of three that fits:
 
 A block is exactly one page of the machine's memory, so the filesystem
 can hand a whole block to a program in one go. Like everything in
-[detrytus's memory](/detrytus/), a block is *centred*: its trytes are numbered from
+[Detrytus's memory](/detrytus/), a block is *centred*: its trytes are numbered from
 −9,841 to +9,841, with 0 in the middle, rather than from 0 upwards.
 
 **One character fits in one tryte.** A byte has 256 possible values, room
 for one alphabet or so, so binary computers today spell most of the
 world's characters with two to four bytes each. A tryte has 19,683 values, and
-trylobite gives a name one tryte per character, for any character
+Trylobite gives a name one tryte per character, for any character
 numbered up to 9,841. That covers most of the world's alphabets (Greek,
 Cyrillic, Hebrew, Arabic, Devanagari, Thai and many more), though not
 Chinese characters or emoji. A name of up to 60 characters packs three
@@ -191,12 +191,12 @@ file, it can ask for extras, each one a power of three:
 | always add to the end | 27 |
 
 To ask for several, add them up: "make it, and empty it first" is 3 + 9 =
-12. Because each option has its own place, trylobite can read every
+12. Because each option has its own place, Trylobite can read every
 choice back out of the total, just as each weight in the [balancing
-puzzle](/) has its own place in a number.
+puzzle](/balanced-ternary/) has its own place in a number.
 
 **−1 means minus one.** On Unix, a call that fails usually answers −1.
-In balanced ternary −1 is just an ordinary number, so trylobite's calls
+In balanced ternary −1 is just an ordinary number, so Trylobite's calls
 answer with named negative numbers instead: "no such file", "no space
 left" and so on.
 
@@ -209,9 +209,9 @@ the tools and habits people know from Unix still work.
 
 The design borrows ideas, though not code, from two Linux filesystems.
 **bcachefs**, by Kent Overstreet, keeps everything (folders, file details
-and where file contents are) in one sorted tree, as trylobite does.
+and where file contents are) in one sorted tree, as Trylobite does.
 **btrfs** is built on the copy-on-write tree, from a 2008 paper by Ohad
-Rodeh. Doing without a list of free space is trylobite's own
+Rodeh. Doing without a list of free space is Trylobite's own
 simplification, which works because its disks are small.
 
 Because nothing the bookmark points to is ever written over, keeping an
@@ -221,15 +221,15 @@ one catalogue, and snapshots are planned.
 
 ## Read more
 
-The full description, with every block, record and check, is trylobite's
+The full description, with every block, record and check, is Trylobite's
 [`docs/filesystem.md`](https://github.com/sgaduuw/trylobite/blob/main/docs/filesystem.md).
-To try the filesystem yourself, [boot trylobite in your browser](/try/)
+To try the filesystem yourself, [boot Trylobite in your browser](/try/)
 and make a few files. Booted [on your own computer](/trylobite/) instead,
 `tools/fs.py ls disk.img` then lists what you made from outside.
 
 ## Where to go next
 
 <div class="next">
-<a href="/try/"><strong>Try it yourself</strong> Boot trylobite in your browser, look around <code>/bin</code> and <code>/etc</code>, and write a few files to a live copy-on-write disk.</a>
-<a href="/trylobite/"><strong>trylobite</strong> The rest of the operating system these files live in.</a>
+<a href="/try/"><strong>Try it yourself</strong> Boot Trylobite in your browser, look around <code>/bin</code> and <code>/etc</code>, and write a few files to a live copy-on-write disk.</a>
+<a href="/trylobite/"><strong>Trylobite</strong> The rest of the operating system these files live in.</a>
 </div>

@@ -1,17 +1,17 @@
 ---
-title: trylobite, a Unix-like system for a ternary computer
-description: trylobite is a small Unix-like operating system for detrytus, a balanced-ternary computer, with a shell, a filesystem, networking and ssh.
+title: Trylobite, a Unix-like system for a ternary computer
+description: Trylobite is a small Unix-like operating system for Detrytus, a balanced-ternary computer, with a shell, a filesystem, networking and ssh.
 ---
 
-# trylobite
+# Trylobite
 
 <p class="lede">A small Unix-like operating system for a computer that
 counts in threes.</p>
 
-trylobite runs on [detrytus](/detrytus/), a [balanced-ternary](/) machine.
+Trylobite runs on [Detrytus](/detrytus/), a [balanced-ternary](/balanced-ternary/) machine.
 It has processes, a filesystem, a shell with pipes and job control, a
-network stack, `ssh`, a `vi`, and about sixty programs. detrytus doesn't
-exist in silicon, so you boot trylobite in detrytus's emulator: [in your
+network stack, `ssh`, a `vi`, and about sixty programs. Detrytus doesn't
+exist in silicon, so you boot Trylobite in Detrytus's emulator: [in your
 browser](/try/), or on your own computer in a few minutes, with no special
 hardware and no root access.
 
@@ -39,7 +39,7 @@ living among the detritus.
 
 ## How it works
 
-trylobite is a **microkernel**. The kernel itself only runs processes,
+Trylobite is a **microkernel**. The kernel itself only runs processes,
 gives each its own memory, passes messages between them and keeps track of
 their open files. Everything else, even the disk driver and the filesystem,
 is an ordinary process that other processes send messages to:
@@ -61,9 +61,9 @@ it:
 - **The kernel lives at negative addresses** and programs at positive ones.
   The nine cores are numbered −4 to +4.
 
-The kernel is partly detrytus assembly and partly Rust, and every program
+The kernel is partly Detrytus assembly and partly Rust, and every program
 on the disk is Rust, translated from the compiler's intermediate code to
-detrytus machine code by detrytus's own tools.
+Detrytus machine code by Detrytus's own tools.
 
 ## Try it
 
@@ -87,7 +87,7 @@ get the boot messages and a `$` prompt: try `ls`, `hello | upper`, `ps`,
 
 ## Read more
 
-The [trylobite repository](https://github.com/sgaduuw/trylobite) has the
+The [Trylobite repository](https://github.com/sgaduuw/trylobite) has the
 full documentation: its
 [README](https://github.com/sgaduuw/trylobite#readme), the kernel and every
 system call in
@@ -98,6 +98,6 @@ and the disk format in
 ## Where to go next
 
 <div class="next">
-<a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of trylobite: how its copy-on-write filesystem survives a sudden power cut.</a>
-<a href="/try/"><strong>Try it</strong> Boot trylobite in your browser and type at its shell.</a>
+<a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of Trylobite: how its copy-on-write filesystem survives a sudden power cut.</a>
+<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and type at its shell.</a>
 </div>

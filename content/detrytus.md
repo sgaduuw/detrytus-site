@@ -1,18 +1,18 @@
 ---
-title: detrytus, a balanced-ternary computer
-description: detrytus is a balanced-ternary computer: an instruction set, an assembler, an emulator and a debugger, in the line of the Soviet Setun.
+title: Detrytus, a balanced-ternary computer
+description: Detrytus is a balanced-ternary computer: an instruction set, an assembler, an emulator and a debugger, in the line of the Soviet Setun.
 ---
 
-# detrytus
+# Detrytus
 
 <p class="lede">A balanced-ternary computer: an instruction set, and an
 assembler, emulator and debugger that run it on your own machine.</p>
 
-detrytus asks what a ternary computer would look like if it had kept
+Detrytus asks what a ternary computer would look like if it had kept
 evolving alongside binary ones for another fifty years. It is in the line
 of the **Setun** (1958) and **Setun-70** (1970), the ternary computers built
 at Moscow State University, but it is not a Setun emulator and cannot run
-Setun programs. It shares their number system, [balanced ternary](/), and
+Setun programs. It shares their number system, [balanced ternary](/balanced-ternary/), and
 the idea that a machine built on it can be simpler than a binary one.
 Everything else is a modern design.
 
@@ -20,7 +20,7 @@ The name is *detritus* with a *tryte* in it.
 
 <div class="table-wrap" markdown="1">
 
-| | Setun (1958) and Setun-70 (1970) | detrytus |
+| | Setun (1958) and Setun-70 (1970) | Detrytus |
 |---|---|---|
 | Word | 18 trits (Setun), with 9-trit short words | 27 trits; a tryte is 9 trits |
 | Design | accumulator machine (Setun); two-stack machine (Setun-70) | load/store with 27 registers, like RISC-V or ARM |
@@ -29,11 +29,11 @@ The name is *detritus* with a *tryte* in it.
 
 </div>
 
-The last row is what makes detrytus a modern design. An operating system
+The last row is what makes Detrytus a modern design. An operating system
 needs the machine under it to keep programs apart (privilege rings), to
 stop a program that does something wrong and hand control to the system
 (traps), to give each program memory of its own (virtual memory), and to
-interrupt a program when something outside it happens. detrytus has all
+interrupt a program when something outside it happens. Detrytus has all
 of these, built in balanced ternary.
 
 ## Ternary, not binary in disguise
@@ -79,7 +79,7 @@ detrytus run examples/hello.s
 
 ## Read more
 
-The [detrytus repository](https://github.com/sgaduuw/detrytus) has the full
+The [Detrytus repository](https://github.com/sgaduuw/detrytus) has the full
 documentation, starting with its
 [README](https://github.com/sgaduuw/detrytus#readme). The instruction set is
 specified in
@@ -90,6 +90,6 @@ and the reasons behind the design are in
 ## Where to go next
 
 <div class="next">
-<a href="/trylobite/"><strong>trylobite</strong> The operating system written for detrytus: a small Unix-like system with a shell, files and a network.</a>
-<a href="/try/"><strong>Try it</strong> Boot trylobite on detrytus in your browser, with nothing to install.</a>
+<a href="/trylobite/"><strong>Trylobite</strong> The operating system written for Detrytus: a small Unix-like system with a shell, files and a network.</a>
+<a href="/try/"><strong>Try it</strong> Boot Trylobite on Detrytus in your browser, with nothing to install.</a>
 </div>

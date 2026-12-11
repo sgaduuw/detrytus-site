@@ -1,19 +1,19 @@
 ---
-title: Run a ternary computer in your browser: trylobite on detrytus
-description: Boot trylobite on detrytus, a balanced-ternary computer, in an emulator compiled to WebAssembly, and type at its shell. Nothing to install.
+title: Run a ternary computer in your browser: Trylobite on Detrytus
+description: Boot Trylobite on Detrytus, a balanced-ternary computer, in an emulator compiled to WebAssembly, and type at its shell. Nothing to install.
 stylesheet: https://cdn.jsdelivr.net/npm/@xterm/xterm@5.5.0/css/xterm.css
 ---
 
-# Try trylobite
+# Try Trylobite
 
-<p class="lede">This is trylobite booting on detrytus, in your browser. The
+<p class="lede">This is Trylobite booting on Detrytus, in your browser. The
 emulator was compiled to WebAssembly, and the disk is a copy of
-trylobite's own. Nothing you type leaves this page.</p>
+Trylobite's own. Nothing you type leaves this page.</p>
 
 <div id="try" class="try">
-<div id="try-terminal" class="try-terminal" aria-label="trylobite console"></div>
+<div id="try-terminal" class="try-terminal" aria-label="Trylobite console"></div>
 <p id="try-status" class="try-status" role="status">Press the button to boot. It downloads about 1.7 MB.</p>
-<p><button id="try-boot" type="button">Boot trylobite</button></p>
+<p><button id="try-boot" type="button">Boot Trylobite</button></p>
 </div>
 
 Some things to type at the `$` prompt, each followed by Enter:
@@ -28,7 +28,7 @@ Some things to type at the `$` prompt, each followed by Enter:
   to the [copy-on-write disk](/filesystem/) and reads it back.
 - `df` says how much of the disk's 243 blocks is in use.
 - `echo $((3 * 9))` does arithmetic, in ternary underneath.
-- `rmandel` draws a Mandelbrot set, in a Rust program compiled for detrytus.
+- `rmandel` draws a Mandelbrot set, in a Rust program compiled for Detrytus.
 - `exit` ends the shell, and the machine powers off.
 
 There is no network here: the machine has no network card, so the
@@ -37,11 +37,11 @@ gone when you leave or reload the page.
 
 ## What you are typing into
 
-- [Counting in threes](/): balanced ternary, the way of writing numbers
+- [Counting in threes](/balanced-ternary/): balanced ternary, the way of writing numbers
   everything here is built on.
-- [detrytus](/detrytus/): the machine, a balanced-ternary computer that
+- [Detrytus](/detrytus/): the machine, a balanced-ternary computer that
   exists as a specification and an emulator.
-- [trylobite](/trylobite/): the operating system at the `$` prompt.
+- [Trylobite](/trylobite/): the operating system at the `$` prompt.
 - [How files are kept](/filesystem/): how the disk you are writing to
   survives a sudden power cut.
 
