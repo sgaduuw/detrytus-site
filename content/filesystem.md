@@ -224,7 +224,7 @@ one catalogue, and snapshots are planned.
 The full description, with every block, record and check, is Trylobite's
 [`docs/filesystem.md`](https://github.com/sgaduuw/trylobite/blob/main/docs/filesystem.md).
 To try the filesystem yourself, [boot Trylobite in your browser](/try/)
-and make a few files. Booted [on your own computer](/trylobite/) instead,
+and make a few files. Booted [on your own computer](/trylobite/#install) instead,
 `tools/fs.py ls disk.img` then lists what you made from outside.
 
 ## Where to go next

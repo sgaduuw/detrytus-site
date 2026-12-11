@@ -71,7 +71,7 @@ design:
 - Memory pages, words and tables are centred on their addresses, so
   splitting an address into page and offset is just cutting it into two
   groups of trits.
-- The sign of a page number says what it is: positive pages are memory,
+- The sign of a physical page number says what it is: positive pages are memory,
   negative ones are devices.
 - Floating point is ternary too, with every result rounded once.
 

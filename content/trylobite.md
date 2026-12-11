@@ -1,24 +1,91 @@
 ---
-title: Trylobite, a Unix-like system for a ternary computer
-description: Trylobite is a small Unix-like operating system for Detrytus, a balanced-ternary computer, with a shell, a filesystem, networking and ssh.
+title: Trylobite, an operating system for a ternary computer
+description: What an operating system does, and how one for a computer that counts in threes brought you this page. Trylobite is small, Unix-like, and has a shell, files, networking and ssh.
 ---
 
 # Trylobite
 
-<p class="lede">A small Unix-like operating system for a computer that
-counts in threes.</p>
+<p class="lede">The operating system of a computer that counts in threes. It
+sent you this page.</p>
 
-Trylobite runs on [Detrytus](/detrytus/), a [balanced-ternary](/balanced-ternary/) machine.
-It has processes, a filesystem, a shell with pipes and job control, a
-network stack, `ssh`, a `vi`, and about sixty programs. Detrytus doesn't
-exist in silicon, so you boot Trylobite in Detrytus's emulator: [in your
-browser](/try/), or on your own computer in a few minutes, with no special
-hardware and no root access.
+Trylobite runs on [Detrytus](/detrytus/). Nobody has built that machine, so
+you start Trylobite inside a program that pretends to be it: [in your
+browser](/try/), or [on your own computer](#install) in a few minutes.
 
 The name is *trilobite* with a *tryte* in it: an ancient sea creature,
 living among the detritus.
 
-## What you can do with it
+## What an operating system does
+
+A computer has one screen, one disk and one connection to the internet, and
+dozens of programs that want to use them. The operating system makes that
+work. It gives each program its turn, hands out the memory, and keeps
+the programs out of each other's way, so that one that goes wrong does not
+take the others down with it.
+
+It also comes with programs of its own. Trylobite has about sixty: to look
+at files and change them, to draw pictures, to write text, and to let other
+people in from far away. You use them by typing their names.
+
+## How this page reached you
+
+Your browser asked for this page. Several programs
+worked together to answer:
+
+1. The **network** program (`ipd`) heard your browser's request come in, and
+   passed it on.
+2. The **web server** (`httpd`), the program that hands out web pages, saw
+   which page you wanted. It does not keep the pages itself, so it asked for
+   this one.
+3. The **files** program (`fsd`) keeps track of [where every file
+   is](/filesystem/). It worked out where this page is kept on the disk.
+4. The **disk** program (`diskd`) fetched it from there.
+
+Then the page went back the way the request had come: from the disk to the
+files program, to the web server, to the network, to you.
+
+![Four programs in a row: network, web server, files and disk, with your browser above the first. The request goes from the browser to the network and along the row to the disk, and the page comes back the same way. A bar under the programs is the kernel, which carries their messages.](img/request.svg "The request goes in, and the page comes back. The kernel is explained below.")
+
+(A page can skip most of the trip. Another computer stands in front
+of this one, keeps a copy of a page for a while, and hands that out.)
+
+## A small kernel and many helpers
+
+None of those four programs may touch another one's memory. They can only
+send each other messages, as if by post. The part of Trylobite that
+delivers the post is called the *kernel*.
+
+The kernel is the heart of any operating system, the one part that is
+allowed to do everything. That makes it the part where a mistake does the
+most harm. So Trylobite's does as little as it can. It runs the programs,
+gives each its own memory, carries their messages, and keeps track of
+which files they are using. Everything else, even looking after the disk,
+is left to an ordinary program.
+
+A kernel this small is called a *microkernel*. In many other operating
+systems, the disk, the files and the network are all inside the kernel.
+
+## Where you can see the threes
+
+Nothing is binary underneath, so a few things look different from an
+ordinary computer:
+
+- **−1 is just a number.** Programs often ask the kernel to do something,
+  and on many systems the answer −1 means "that failed". Here −1 is nothing
+  special: a failure is a negative number with a name, which says what went
+  wrong.
+- **Choices are trits.** Asking for a file can come with extra wishes, such
+  as "make it if it isn't there". Each wish has a weight, such as 3, 9 or
+  27, and you [add them up](/filesystem/#options) like the weights on the
+  scale.
+- **The middle is zero.** The kernel's own memory has negative addresses,
+  and a program's has positive ones. Trylobite can share its
+  work among up to nine *processors*, the parts of a machine that follow
+  instructions, and they are numbered −4 to +4.
+
+## If you know Unix
+
+Trylobite is a small Unix-like system, and will feel familiar:
 
 - **Use a shell.** `ls`, `cat`, `cd`, pipes, redirection, variables,
   quoting, line editing with history and Tab completion, and job control
@@ -28,21 +95,15 @@ living among the detritus.
   draws the Mandelbrot set.
 - **Keep files.** Files live on a disk image, in a copy-on-write filesystem
   with owners, permissions and timestamps, which a power cut can never
-  leave half written. [How it keeps your files](/filesystem/) explains
-  how.
+  leave half written.
 - **Go online.** `ping`, `nc`, `host`, an NTP client that sets the clock,
-  and a web server. The page you are reading came from that web server.
+  and a web server, the one this page came from.
 - **Log in remotely.** `sshd` works with ordinary OpenSSH, so you can `ssh`
   into the machine from your own terminal.
 - **Use several cores.** Up to nine, which can be added and removed while
   it runs.
 
-## How it works
-
-Trylobite is a **microkernel**. The kernel itself only runs processes,
-gives each its own memory, passes messages between them and keeps track of
-their open files. Everything else, even the disk driver and the filesystem,
-is an ordinary process that other processes send messages to:
+Drivers and filesystem are processes like any other:
 
 ```
           ┌──▶ fsd (files) ──▶ diskd (disk) ──▶ block device
@@ -51,27 +112,18 @@ is an ordinary process that other processes send messages to:
           └──▶ ipd (ARP, ping, UDP, TCP) ──▶ netd (frames) ──▶ network device
 ```
 
-Nothing is binary underneath, and a few things look different because of
-it:
+Trylobite is written in Detrytus assembly and Rust. The Rust is translated
+from the compiler's intermediate code to Detrytus machine code by
+Detrytus's own tools.
 
-- **−1 is an ordinary number**, so no system call uses it to mean "failed".
-  Errors are negative numbers with names.
-- **Flags are trits.** Options that Unix combines as bits [add up as
-  powers of three](/filesystem/#options) instead.
-- **The kernel lives at negative addresses** and programs at positive ones.
-  The nine cores are numbered −4 to +4.
-
-The kernel is partly Detrytus assembly and partly Rust, and every program
-on the disk is Rust, translated from the compiler's intermediate code to
-Detrytus machine code by Detrytus's own tools.
-
-## Try it
+## Run it yourself {#install}
 
 The quickest way is [in your browser](/try/): it boots in a few seconds,
 with nothing to install.
 
 To run it on your own computer instead, you need
-[rustup](https://rustup.rs) (Rust 1.97 or later), Python 3 and `make`.
+[rustup](https://rustup.rs) (Rust 1.97 or later), Python 3 and `make`. It
+takes no special hardware and no root access.
 
 ```sh
 git clone https://github.com/sgaduuw/trylobite
@@ -98,6 +150,6 @@ and the disk format in
 ## Where to go next
 
 <div class="next">
-<a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of Trylobite: how its copy-on-write filesystem survives a sudden power cut.</a>
-<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and type at its shell.</a>
+<a href="/filesystem/"><strong>How files are kept</strong> A look inside one part of Trylobite: how your files survive a sudden power cut.</a>
+<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and try its programs.</a>
 </div>

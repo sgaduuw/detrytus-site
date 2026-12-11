@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+  <!-- One web request: along the row of programs to the disk, and back. The
+       kernel, underneath, carries every message. -->
+  <rect class="line" x="4" y="4" width="98" height="46" rx="8" stroke-width="2" stroke-dasharray="5 4"/>
+  <text class="ink" x="53" y="33" font-size="16" text-anchor="middle">browser</text>
+  <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="line-muted">
+    <path d="M40 58v28M34 79l6 7 6-7"/>
+    <path d="M66 86v-28M60 65l6-7 6 7"/>
+    <path d="M106 112h20M119 106l7 6-7 6"/>
+    <path d="M126 134h-20M113 128l-7 6 7 6"/>
+    <path d="M230 112h20M243 106l7 6-7 6"/>
+    <path d="M250 134h-20M237 128l-7 6 7 6"/>
+    <path d="M354 112h20M367 106l7 6-7 6"/>
+    <path d="M374 134h-20M361 128l-7 6 7 6"/>
+    <path d="M53 160v30" stroke-dasharray="2 6"/>
+    <path d="M177 160v30" stroke-dasharray="2 6"/>
+    <path d="M301 160v30" stroke-dasharray="2 6"/>
+    <path d="M425 160v30" stroke-dasharray="2 6"/>
+  </g>
+  <g font-size="17" text-anchor="middle">
+    <rect class="panel" x="4" y="92" width="98" height="62" rx="8"/>
+    <rect class="line" x="4" y="92" width="98" height="62" rx="8" stroke-width="2"/>
+    <text class="ink" x="53" y="129">network</text>
+    <rect class="panel" x="128" y="92" width="98" height="62" rx="8"/>
+    <rect class="line" x="128" y="92" width="98" height="62" rx="8" stroke-width="2"/>
+    <text class="ink" x="177" y="129">web server</text>
+    <rect class="panel" x="252" y="92" width="98" height="62" rx="8"/>
+    <rect class="line" x="252" y="92" width="98" height="62" rx="8" stroke-width="2"/>
+    <text class="ink" x="301" y="129">files</text>
+    <rect class="panel" x="376" y="92" width="98" height="62" rx="8"/>
+    <rect class="line" x="376" y="92" width="98" height="62" rx="8" stroke-width="2"/>
+    <text class="ink" x="425" y="129">disk</text>
+    <rect class="ink" x="4" y="196" width="470" height="46" rx="8"/>
+    <text class="paper" x="239" y="225">the kernel carries every message</text>
+  </g>
+</svg>
