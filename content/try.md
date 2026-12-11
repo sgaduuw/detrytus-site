@@ -39,6 +39,7 @@ gone when you leave or reload the page.
 
 - [Counting in threes](/balanced-ternary/): balanced ternary, the way of writing numbers
   everything here is built on.
+- [Instructions](/instructions/): the tiny steps every program is made of.
 - [Detrytus](/detrytus/): the machine, a balanced-ternary computer that
   exists as a specification and an emulator.
 - [Trylobite](/trylobite/): the operating system at the `$` prompt.

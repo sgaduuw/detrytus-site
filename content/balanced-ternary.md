@@ -168,7 +168,7 @@ so it runs on an ordinary laptop.
 ## Where to go next
 
 <div class="next">
-<a href="/detrytus/"><strong>Detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
+<a href="/instructions/"><strong>Instructions</strong> How a machine that counts in threes follows a program.</a>
 <a href="/try/"><strong>Try it</strong> Boot Trylobite, Detrytus's operating system, in your browser, with nothing to install.</a>
 </div>
 

@@ -63,7 +63,7 @@ internet through your computer, and a compiler that turns hot code into
 your computer's own instructions as it runs. It also compiles Trice, the
 machine's own C-like language, and translates `no_std` Rust programs.
 
-## Try it
+## Try it {#install}
 
 You need a [Rust toolchain](https://rustup.rs), 1.97 or later.
 
