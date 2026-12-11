@@ -150,7 +150,7 @@ from −9,841 to +9,841.
 Three trytes make a *word* of 27 trits, enough for every whole number
 between roughly minus and plus 3.8 trillion.
 
-## Has anyone built one?
+## Has anyone built one? {#setun}
 
 Yes. In 1958 a team at Moscow State University, led by Nikolay Brusentsov,
 built the **Setun**, a computer that worked in balanced ternary. About fifty
