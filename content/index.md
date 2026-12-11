@@ -20,11 +20,11 @@ machine, with an operating system of its own.</p>
 ## How it fits together
 
 <ol class="stack">
-<li><a href="/filesystem/"><strong>Files</strong> <span>how they survive a power cut</span></a></li>
-<li><a href="/trylobite/"><strong>Trylobite</strong> <span>the operating system</span></a></li>
-<li><a href="/detrytus/"><strong>Detrytus</strong> <span>the machine</span></a></li>
-<li><a href="/instructions/"><strong>Instructions</strong> <span>how it follows a program</span></a></li>
 <li><a href="/balanced-ternary/"><strong>Counting in threes</strong> <span>the numbers underneath</span> <em>start here</em></a></li>
+<li><a href="/instructions/"><strong>Instructions</strong> <span>how a machine follows a program</span></a></li>
+<li><a href="/detrytus/"><strong>Detrytus</strong> <span>the machine</span></a></li>
+<li><a href="/trylobite/"><strong>Trylobite</strong> <span>the operating system</span></a></li>
+<li><a href="/filesystem/"><strong>Files</strong> <span>how they survive a power cut</span></a></li>
 </ol>
 
 <script src="/trits.js"></script>
