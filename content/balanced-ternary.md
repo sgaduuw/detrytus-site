@@ -49,10 +49,14 @@ Those three choices for each weight are exactly the three positions of a
 trit. Write down where each weight went, from the heaviest to the lightest,
 and you have written the number in balanced ternary:
 
+<div class="table-wrap" markdown="1">
+
 | Weight | 27 | 9 | 3 | 1 |
 |---|:---:|:---:|:---:|:---:|
 | Where it went | table | opposite | with the parcel | opposite |
 | Trit | 0 | + | − | + |
+
+</div>
 
 So 7 is written `+−+` (the leading 0 can be dropped, just as nobody writes
 007 for seven).
@@ -105,6 +109,12 @@ Ordinary binary computers have it harder. They have to set aside a bit to
 say whether a number is negative, and play a clever trick (called "two's
 complement") so that adding and subtracting still work. A balanced-ternary
 computer needs none of that.
+
+<div class="trits" data-start="7" data-counter hidden>
+<p>Try it yourself: flip the switches, count up and down, or turn the whole
+number over. Then count past 40, the most that four trits can hold, and see
+what happens.</p>
+</div>
 
 ## Rounding by chopping
 
@@ -161,3 +171,5 @@ so it runs on an ordinary laptop.
 <a href="/detrytus/"><strong>Detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
 <a href="/try/"><strong>Try it</strong> Boot Trylobite, Detrytus's operating system, in your browser, with nothing to install.</a>
 </div>
+
+<script src="/trits.js"></script>

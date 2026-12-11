@@ -72,7 +72,7 @@ h2 { font-size: 1.45rem; margin: 2.5rem 0 0.5rem; }
 h3 { font-size: 1.15rem; margin: 1.75rem 0 0.25rem; }
 .lede { font-size: 1.25rem; color: var(--muted); margin-top: 0; }
 
-code, pre, .trits {
+code, pre {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.9em;
 }
@@ -126,7 +126,7 @@ svg .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
    as the illustrations draw a switch. */
 .trits { margin: 1.5rem 0; }
 .trits[hidden] { display: none; }
-.trits-row { display: flex; align-items: center; gap: clamp(0.6rem, 4vw, 2.5rem); }
+.trits-row { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(0.6rem, 4vw, 2.5rem); }
 .trit { display: flex; flex-direction: column; align-items: center; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
 .trit[data-trit="plus"] { --knob: var(--plus); }
 .trit[data-trit="zero"] { --knob: var(--zero); }
@@ -166,6 +166,10 @@ svg .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 }
 .trit-switch:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .trits-total { min-width: 4.5ch; font: 700 2rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: nowrap; }
+
+.trits-sum { color: var(--muted); font-variant-numeric: tabular-nums; }
+.trits-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.trits button { min-width: 4.5rem; }
 
 /* The home page: the way in, and the layers, each resting on the next. */
 .start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.5rem; margin: 1.5rem 0 0; }
@@ -213,7 +217,7 @@ footer.site {
 }
 .try-terminal:empty { display: none; }
 .try-status { color: var(--muted); font-size: 0.95rem; }
-.try button {
+.try button, .trits button {
   font: inherit;
   padding: 0.4em 1em;
   border: 1px solid var(--rule);

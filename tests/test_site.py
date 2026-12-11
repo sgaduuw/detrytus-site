@@ -103,6 +103,11 @@ class Site(unittest.TestCase):
     def test_home_leads_to_every_page(self):
         self.assertLessEqual(set(MENU), set(pages()["/"].body_links))
 
+    def test_toy_is_hidden_until_the_script_runs(self):
+        html = (OUT / "balanced-ternary/index.html").read_text(encoding="utf-8")
+        self.assertRegex(html, r'<div class="trits"[^>]*data-counter[^>]*\bhidden\b')
+        self.assertIn(".trits[hidden]", (OUT / "style.css").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()
