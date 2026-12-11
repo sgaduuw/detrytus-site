@@ -37,7 +37,7 @@ gone when you leave or reload the page.
 
 ## What you are typing into
 
-- [Counting in threes](/): balanced ternary, the way of writing numbers
+- [Counting in threes](/balanced-ternary/): balanced ternary, the way of writing numbers
   everything here is built on.
 - [Detrytus](/detrytus/): the machine, a balanced-ternary computer that
   exists as a specification and an emulator.

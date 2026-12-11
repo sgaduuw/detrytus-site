@@ -8,7 +8,7 @@ description: Trylobite is a small Unix-like operating system for Detrytus, a bal
 <p class="lede">A small Unix-like operating system for a computer that
 counts in threes.</p>
 
-Trylobite runs on [Detrytus](/detrytus/), a [balanced-ternary](/) machine.
+Trylobite runs on [Detrytus](/detrytus/), a [balanced-ternary](/balanced-ternary/) machine.
 It has processes, a filesystem, a shell with pipes and job control, a
 network stack, `ssh`, a `vi`, and about sixty programs. Detrytus doesn't
 exist in silicon, so you boot Trylobite in Detrytus's emulator: [in your

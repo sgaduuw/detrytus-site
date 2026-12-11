@@ -12,7 +12,7 @@ Detrytus asks what a ternary computer would look like if it had kept
 evolving alongside binary ones for another fifty years. It is in the line
 of the **Setun** (1958) and **Setun-70** (1970), the ternary computers built
 at Moscow State University, but it is not a Setun emulator and cannot run
-Setun programs. It shares their number system, [balanced ternary](/), and
+Setun programs. It shares their number system, [balanced ternary](/balanced-ternary/), and
 the idea that a machine built on it can be simpler than a binary one.
 Everything else is a modern design.
 

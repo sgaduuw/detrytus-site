@@ -10,6 +10,8 @@ OUT = Path(__file__).parent.parent / "out"
 # Elements that never have an end tag, so never hold text.
 VOID = {"area", "base", "br", "col", "hr", "img", "input", "link", "meta", "source", "wbr"}
 LITERAL = {"code", "pre", "script", "style"}
+# The menu, in reading order.
+MENU = ["/balanced-ternary/", "/detrytus/", "/trylobite/", "/filesystem/", "/try/"]
 SPOKEN_META = {"description", "og:title", "og:description", "og:site_name"}
 
 
@@ -19,6 +21,8 @@ class Page(HTMLParser):
     def __init__(self, text: str):
         super().__init__()
         self.links: list[str] = []
+        self.menu: list[str] = []  # the links in <nav>
+        self.body_links: list[str] = []  # the links in <main>
         self.ids: set[str] = set()
         self.prose = ""  # what a reader meets that is not literal code
         self._open: list[str] = []
@@ -33,6 +37,11 @@ class Page(HTMLParser):
         for name in ("href", "src"):
             if name in attrs:
                 self.links.append(attrs[name])
+        if tag == "a" and "href" in attrs:
+            if "nav" in self._open:
+                self.menu.append(attrs["href"])
+            if "main" in self._open:
+                self.body_links.append(attrs["href"])
         self.prose += f" {attrs.get('aria-label') or ''} "
         if SPOKEN_META & {attrs.get("name"), attrs.get("property")}:
             self.prose += f" {attrs['content']} "
@@ -81,6 +90,18 @@ class Site(unittest.TestCase):
         for url, page in pages().items():
             found = re.findall(r".{0,30}\b(?:detrytus|trylobite)\b.{0,30}", page.prose)
             self.assertEqual(found, [], url)
+
+    def test_menu(self):
+        for url, page in pages().items():
+            self.assertEqual(page.menu, MENU, url)
+
+    def test_sitemap_order(self):
+        sitemap = (OUT / "sitemap.xml").read_text(encoding="utf-8")
+        locs = re.findall(r"<loc>https?://[^/]+([^<]*)</loc>", sitemap)
+        self.assertEqual(locs, ["/", *MENU])
+
+    def test_home_leads_to_every_page(self):
+        self.assertLessEqual(set(MENU), set(pages()["/"].body_links))
 
 
 if __name__ == "__main__":

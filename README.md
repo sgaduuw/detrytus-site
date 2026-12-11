@@ -2,9 +2,9 @@
 
 The website about [Detrytus](https://github.com/sgaduuw/detrytus), a
 balanced-ternary computer, and [Trylobite](https://github.com/sgaduuw/trylobite),
-the operating system written for it. Its front page is an illustrated
-introduction to balanced ternary for readers with no maths or computing
-background.
+the operating system written for it. It is written to be
+read in the menu's order, starting from an illustrated introduction to
+balanced ternary, by readers with no maths or computing background.
 
 The site is served by Trylobite itself: its `httpd`, on a Detrytus
 emulator, behind a caching proxy.
@@ -13,6 +13,7 @@ emulator, behind a caching proxy.
 
 | Path | Contents |
 |------|----------|
+| `tests/` | checks on the built site (`make test`) |
 | `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/` |
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
 | `static/` | copied as is: the stylesheet and the favicon |

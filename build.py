@@ -28,7 +28,7 @@ ROOT = Path(__file__).parent
 # only absolute links it makes. SITE_URL overrides it for a copy elsewhere.
 SITE_URL = os.environ.get("SITE_URL", "https://detrytus.eelcowesemann.nl").rstrip("/")
 NAV = [
-    ("/", "Counting in threes"),
+    ("/balanced-ternary/", "Counting in threes"),
     ("/detrytus/", "Detrytus"),
     ("/trylobite/", "Trylobite"),
     ("/filesystem/", "Files"),
@@ -137,8 +137,8 @@ def sitemap(urls: list[str]) -> str:
     """Every page's absolute URL, in the sitemaps.org format. No lastmod:
     the image builds without git history, and a guessed date is worse than
     none."""
-    # In the nav's order, which is the order the site is read in.
-    order = [href for href, _ in NAV]
+    # The home page, then the menu's order, which is the order to read in.
+    order = ["/", *(href for href, _ in NAV)]
     urls = sorted(urls, key=lambda u: order.index(u) if u in order else len(order))
     entries = "".join(f"<url><loc>{html.escape(SITE_URL + url)}</loc></url>\n" for url in urls)
     return (

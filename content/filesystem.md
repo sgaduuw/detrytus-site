@@ -193,7 +193,7 @@ file, it can ask for extras, each one a power of three:
 To ask for several, add them up: "make it, and empty it first" is 3 + 9 =
 12. Because each option has its own place, Trylobite can read every
 choice back out of the total, just as each weight in the [balancing
-puzzle](/) has its own place in a number.
+puzzle](/balanced-ternary/) has its own place in a number.
 
 **−1 means minus one.** On Unix, a call that fails usually answers −1.
 In balanced ternary −1 is just an ordinary number, so Trylobite's calls
