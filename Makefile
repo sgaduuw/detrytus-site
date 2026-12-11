@@ -50,6 +50,7 @@ run: site.img
 
 test: out/index.html
 	uv run python -m unittest discover tests
+	node --test tests/*.test.js
 
 check:
 	uv run ruff check build.py tests

@@ -8,7 +8,11 @@ description: An imaginary computer that counts with minus one, zero and plus one
 <p class="lede">Nobody has built it. It is a program that pretends to be the
 machine, with an operating system of its own.</p>
 
-<div class="trits" data-start="7"></div>
+<div class="trits" data-start="7" markdown="1">
+
+![Four switches, worth 27, 9, 3 and 1. The 27 is in the middle, the 9 is up, the 3 is down and the 1 is up: 9 take away 3, add 1, makes 7.](img/seven.svg)
+
+</div>
 
 <p class="start"><a class="boot" href="/try/">Boot it in your browser</a>
 <a href="/balanced-ternary/">How counting in threes works</a></p>
@@ -21,3 +25,5 @@ machine, with an operating system of its own.</p>
 <li><a href="/detrytus/"><strong>Detrytus</strong> <span>the machine, and the instructions it follows</span></a></li>
 <li><a href="/balanced-ternary/"><strong>Counting in threes</strong> <span>the numbers underneath</span> <em>start here</em></a></li>
 </ol>
+
+<script src="/trits.js"></script>
