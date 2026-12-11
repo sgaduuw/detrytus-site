@@ -56,10 +56,8 @@ ordinary computer, the design takes the simpler form:
 - [Changing a number's sign](/instructions/#threes) and flipping its trits
   are the same instruction.
 - [Multiplying or dividing by three](/instructions/#threes) is a shift.
-- The machine can put two trits together in any way there is, all 19,683 of
-  them, with a single instruction.
-- The sign of an address says what it leads to: positive ones are memory,
-  negative ones are devices, such as the screen.
+- There are 19,683 possible rules for turning two trits into one, and a
+  single instruction can follow any of them.
 
 ## If you know processors {#processors}
 
@@ -72,8 +70,9 @@ design:
 - One instruction computes any of the 19,683 functions of two trits.
 - Memory pages, words and tables are centred on their addresses, so
   splitting an address into page and offset is just cutting it into two
-  groups of trits. It is the page number whose sign tells memory from
-  devices.
+  groups of trits.
+- The sign of a page number says what it is: positive pages are memory,
+  negative ones are devices.
 - Floating point is ternary too, with every result rounded once.
 
 The `detrytus` command is an assembler, emulator and debugger. The emulator
@@ -84,7 +83,7 @@ that turns hot code into your computer's own instructions as it runs. The
 command also compiles Trice, the machine's own C-like language, and
 translates `no_std` Rust programs.
 
-### Run it yourself {#install}
+## Run it yourself {#install}
 
 You need a [Rust toolchain](https://rustup.rs), 1.97 or later.
 

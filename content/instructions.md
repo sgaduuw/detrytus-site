@@ -17,9 +17,8 @@ bigger. Each step is called an *instruction*, and a program is a list of
 them.
 
 The machine starts at the top of the list and works its way down, one
-instruction after another. It is not clever, but it is quick: a guessing
-game, a web page and a whole operating system are all made of steps this
-small.
+instruction after another. It is not clever, but it is quick, and guessing
+games and web pages alike are made of steps this small.
 
 The instructions a computer understands are its *instruction set* (ISA for
 short). This page looks at a few of Detrytus's.
@@ -58,9 +57,9 @@ change something that is kept there, the machine takes three steps:
 2. Change it, in the drawer.
 3. **Store** it: copy it back to the cupboard.
 
-Addresses can be negative too, and those lead somewhere else. Put a number
-at one of them and it does not go into the cupboard, but to a part of the
-machine, such as the screen.
+Addresses can be negative too, and some of the negative ones do not lead to
+the cupboard but to a part of the machine, such as the screen. Put a number
+there, and that part receives it.
 
 ## Making a choice {#choice}
 
@@ -160,17 +159,19 @@ screen, and repeat until there are no more. Here it is from the top.
 
 - The two `.equ` lines are not steps for the machine. They tell the
   assembler what two names stand for: the address of the screen (which the
-  program calls the console) and that of the power switch. Both are
-  negative, so neither is in the cupboard.
+  program calls the console) and that of the power switch. Both lead to
+  parts of the machine, not into the cupboard.
 - `start:`, `loop:`, `done:` and `message:` are names too, for places in
-  the program. They are what jumps jump to.
+  the program, so that other lines can refer to them: to jump to `loop`, or
+  to find the `message`.
 - `la` puts an address in a drawer. Now `t0` says where the message begins.
 - `li` puts a number in a drawer. Now `t1` holds the address of the screen.
 - `lt` loads one letter of the message into `t2`. Inside a computer a
-  letter is a number as well, small enough to fit in a tryte. `0(t0)` means
+  letter is a number as well (its *code point*, as the note calls it), small
+  enough to fit in a tryte. `0(t0)` means
   "at the address in `t0`, and 0 places further on".
-- `beqz` jumps to `done` if that number is zero. The message has a zero at
-  its end, so that the program can tell when to stop.
+- `beqz` jumps to `done` if that number is zero. The message ends with a
+  zero, so that the program can tell when to stop.
 - `sw` stores the letter at the address in `t1`, and there it is on the
   screen.
 - `addi` adds 1 to `t0`, which now says where the next letter is.
@@ -178,8 +179,9 @@ screen, and repeat until there are no more. Here it is from the top.
 - After `done:`, the last two steps store a zero at the address of the
   power switch. That is drawer number 0 at work: `zero` is its name here.
 
-The greeting itself is at the bottom, after `.string`. The `\n` at the end
-of it starts a new line.
+The greeting itself is at the bottom. `.string` tells the assembler to keep
+it in memory, with that zero after the last letter. The `\n` at the end of
+it starts a new line.
 
 If you have [installed Detrytus](/detrytus/#install), you can run it:
 
@@ -191,5 +193,5 @@ detrytus run examples/hello.s
 
 <div class="next">
 <a href="/detrytus/"><strong>Detrytus</strong> The machine that follows these instructions, and how to run it yourself.</a>
-<a href="/try/"><strong>Try it</strong> Boot Trylobite, an operating system made of them, in your browser.</a>
+<a href="/try/"><strong>Try it</strong> Boot a whole system made of them, in your browser.</a>
 </div>
