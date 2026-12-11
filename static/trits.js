@@ -64,6 +64,8 @@ function mount(element) {
 
   const start = Number(element.dataset.start) || 0;
   const row = make("div", "trits-row");
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", "Four switches that make a number");
   const output = make("output", "trits-total");
   let trits = toTrits(start);
 
@@ -83,8 +85,8 @@ function mount(element) {
     holder.append(label, input, sign);
     row.append(holder);
     input.addEventListener("input", () => {
+      trits[i] = Number(input.value); // before stop(), which shows trits
       stop();
-      trits[i] = Number(input.value);
       show();
     });
     return { holder, input, sign };
@@ -167,5 +169,5 @@ if (typeof document !== "undefined") {
   document.querySelectorAll(".trits").forEach(mount);
 }
 if (typeof module !== "undefined") {
-  module.exports = { toTrits, total, flip, step, sumText };
+  module.exports = { toTrits, total, flip, step, sumText, mount };
 }

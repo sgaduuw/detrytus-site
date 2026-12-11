@@ -167,7 +167,7 @@ svg .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .trit-switch:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .trits-total { min-width: 4.5ch; font: 700 2rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: nowrap; }
 
-.trits-sum { color: var(--muted); font-variant-numeric: tabular-nums; }
+.trits-sum { flex-basis: 100%; min-height: 1.65em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .trits-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 .trits button { min-width: 4.5rem; }
 

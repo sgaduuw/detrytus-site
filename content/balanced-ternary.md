@@ -111,9 +111,9 @@ complement") so that adding and subtracting still work. A balanced-ternary
 computer needs none of that.
 
 <div class="trits" data-start="7" data-counter hidden>
-<p>Try it yourself: flip the switches, count up and down, or turn the whole
-number over. Then count past 40, the most that four trits can hold, and see
-what happens.</p>
+<p>Try it yourself: move the switches, count up and down, or flip them all.
+Then count past 40, the most that four trits can hold, and see what
+happens.</p>
 </div>
 
 ## Rounding by chopping

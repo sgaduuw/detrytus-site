@@ -16,7 +16,7 @@ emulator, behind a caching proxy.
 | `tests/` | checks on the built site (`make test`) |
 | `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/` |
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
-| `static/` | copied as is: the stylesheet and the favicon |
+| `static/` | copied as is: the stylesheet, the switches' script and the favicon |
 | `build.py` | renders `content/` into `out/`, with `sitemap.xml` and `robots.txt` |
 | `Makefile` | builds the site, a Trylobite disk serving it, and boots that disk |
 | `Dockerfile`, `entrypoint.sh` | the container image that serves the site (see Container) |
@@ -27,7 +27,7 @@ emulator, behind a caching proxy.
 
 You need [uv](https://docs.astral.sh/uv/). For the disk, also a Trylobite
 checkout next to this one (or `TRYLOBITE=path`) and what its README asks
-for, including the `detrytus` emulator.
+for, including the `detrytus` emulator. `make test` also needs Node.
 
 ```sh
 make            # out/
