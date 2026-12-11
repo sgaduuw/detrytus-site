@@ -1,5 +1,6 @@
 # make            render the site into out/
 # make disk       a trylobite disk image (site.img) that serves it
+# make test       check the rendered site
 # make run        boot that disk, the site on http://localhost:8080/
 # make try        the /try/ page's emulator and disk, in static/try/
 #
@@ -14,7 +15,7 @@ BLOCKS ?= 243
 
 SOURCES := build.py $(wildcard content/*.md img/*.svg static/*)
 
-.PHONY: all disk run try check clean
+.PHONY: all disk run try test check clean
 all: out/index.html
 
 out/index.html: $(SOURCES)
@@ -47,9 +48,12 @@ FORCE:
 run: site.img
 	detrytus run --live --net user --forward $(PORT):80 --disk site.img
 
+test: out/index.html
+	uv run python -m unittest discover tests
+
 check:
-	uv run ruff check build.py
-	uv run ruff format --check build.py
+	uv run ruff check build.py tests
+	uv run ruff format --check build.py tests
 
 clean:
 	rm -rf out site.img site.img.tmp try.img.tmp static/try/*.gz

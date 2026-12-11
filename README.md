@@ -1,12 +1,12 @@
 # detrytus-site
 
-The website about [detrytus](https://github.com/sgaduuw/detrytus), a
-balanced-ternary computer, and [trylobite](https://github.com/sgaduuw/trylobite),
+The website about [Detrytus](https://github.com/sgaduuw/detrytus), a
+balanced-ternary computer, and [Trylobite](https://github.com/sgaduuw/trylobite),
 the operating system written for it. Its front page is an illustrated
 introduction to balanced ternary for readers with no maths or computing
 background.
 
-The site is served by trylobite itself: its `httpd`, on a detrytus
+The site is served by Trylobite itself: its `httpd`, on a Detrytus
 emulator, behind a caching proxy.
 
 ## Layout
@@ -17,14 +17,14 @@ emulator, behind a caching proxy.
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
 | `static/` | copied as is: the stylesheet and the favicon |
 | `build.py` | renders `content/` into `out/`, with `sitemap.xml` and `robots.txt` |
-| `Makefile` | builds the site, a trylobite disk serving it, and boots that disk |
+| `Makefile` | builds the site, a Trylobite disk serving it, and boots that disk |
 | `Dockerfile`, `entrypoint.sh` | the container image that serves the site (see Container) |
-| `trylobite.rev` | the trylobite commit the image's disk is built from |
-| `detrytus-wasm.rev` | the detrytus commit the `/try/` page's WebAssembly module is built from |
+| `trylobite.rev` | the Trylobite commit the image's disk is built from |
+| `detrytus-wasm.rev` | the Detrytus commit the `/try/` page's WebAssembly module is built from |
 
 ## Building
 
-You need [uv](https://docs.astral.sh/uv/). For the disk, also a trylobite
+You need [uv](https://docs.astral.sh/uv/). For the disk, also a Trylobite
 checkout next to this one (or `TRYLOBITE=path`) and what its README asks
 for, including the `detrytus` emulator.
 
@@ -35,27 +35,27 @@ make run        # boot it; the site is on http://localhost:8080/
 ```
 
 `make try` builds what the `/try/` page boots in the reader's browser:
-detrytus's WebAssembly module (from a detrytus checkout next to this one,
+Detrytus's WebAssembly module (from a Detrytus checkout next to this one,
 or `DETRYTUS_SRC=path`; needs `rustup target add wasm32-unknown-unknown`)
-and a trylobite disk, both gzipped, in `static/try/`. They are build
+and a Trylobite disk, both gzipped, in `static/try/`. They are build
 output, not in git. Without them the page shows but cannot boot.
 
-`make run` keeps the console attached. `exit` at the trylobite prompt, or
+`make run` keeps the console attached. `exit` at the Trylobite prompt, or
 Ctrl-], stops the machine.
 
 ## Container
 
 The `Dockerfile` builds an image that boots the site's disk and serves it
-on container port 80: detrytus, `site.img` and `entrypoint.sh`, on Debian
+on container port 80: Detrytus, `site.img` and `entrypoint.sh`, on Debian
 slim, for linux/amd64. Its build stage makes the disk as `make disk` does,
-from the trylobite commit in `trylobite.rev`, with the detrytus that
+from the Trylobite commit in `trylobite.rev`, with the Detrytus that
 commit's own `detrytus.rev` names, so the two always match. To move to a
-newer trylobite, put its commit in `trylobite.rev`, check `make disk` and
+newer Trylobite, put its commit in `trylobite.rev`, check `make disk` and
 `make run` against a checkout at that commit, and commit the change.
 
-The `/try/` page's WebAssembly module comes from the detrytus commit in
+The `/try/` page's WebAssembly module comes from the Detrytus commit in
 `detrytus-wasm.rev`, on its own: it runs in the reader's browser and only
-boots trylobite's disk, so it need not match the detrytus that serves the
+boots Trylobite's disk, so it need not match the Detrytus that serves the
 site. The image runs `make try` before `make disk`, so both of the page's
 files are on the disk.
 
@@ -65,9 +65,9 @@ push to main, publishes it as `ghcr.io/sgaduuw/detrytus-site`, tagged
 
 `.github/workflows/follow.yml` keeps both revs at upstream `main`. Daily,
 by hand, or on a `repository_dispatch` of type `upstream`, it points
-`trylobite.rev` at trylobite's `main` and `detrytus-wasm.rev` at detrytus's
+`trylobite.rev` at Trylobite's `main` and `detrytus-wasm.rev` at Detrytus's
 `main`, and when either moved, commits that to `main` and starts the image
-build. The detrytus that serves the site still moves only when trylobite
+build. The Detrytus that serves the site still moves only when Trylobite
 pins a new one. To hold the site at a commit, disable the workflow.
 
 ```sh
@@ -80,22 +80,22 @@ The entrypoint does three things that are not obvious:
 - It boots a fresh copy of the image's disk at every start, so a restart
   always runs the same known disk. The machine writes to its disk (access
   times, at least); a restart forgets that.
-- It keeps the console's input open. trylobite starts a shell on the
+- It keeps the console's input open. Trylobite starts a shell on the
   console, and that shell exits at end of input, which powers the machine
-  off. A container's stdin is `/dev/null`, so detrytus reads a FIFO that
+  off. A container's stdin is `/dev/null`, so Detrytus reads a FIFO that
   never ends instead. The console's output is the container's log.
-- It relays port 80 to detrytus with socat. detrytus' `--forward` listens
+- It relays port 80 to Detrytus with socat. Detrytus' `--forward` listens
   on 127.0.0.1 only, which a published port does not reach. If the relay
   ends, the machine is stopped too, so the container exits.
 
-Run it with an init (`--init`, or `RunInit=true` in a quadlet): detrytus
+Run it with an init (`--init`, or `RunInit=true` in a quadlet): Detrytus
 has no SIGTERM handler, so as PID 1 it would ignore a stop and wait for
 the kill.
 
 ## Writing
 
 - An image written `![alt](img/NAME.svg "caption")` is inlined, not linked:
-  trylobite's httpd answers one connection at a time, so a page is one
+  Trylobite's httpd answers one connection at a time, so a page is one
   request, and an inlined SVG takes its colours from the stylesheet, so it
   follows dark mode. Give every illustration a full `alt` that says what
   the picture shows.
@@ -103,7 +103,7 @@ the kill.
   `minus`, `zero`, `panel`, `line`, ...), never with fixed colours. `plus`
   is +1, `minus` is −1, `zero` is 0, on every page.
 - Trits are written `+`, `0` and `−` (the minus sign, U+2212), matching
-  detrytus's `docs/isa.md`.
+  Detrytus's `docs/isa.md`.
 - Links between pages are root-relative (`/detrytus/`), so the site works
   under any host name. The one exception is each page's canonical and Open
   Graph URL, which `build.py` makes from `SITE_URL` (by default

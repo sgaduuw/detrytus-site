@@ -6,7 +6,7 @@ description: How a computer can count with digits of minus one, zero and plus on
 # Counting in threes
 
 <p class="lede">A friendly introduction to balanced ternary, the way of writing
-numbers that the detrytus computer is built on. You will not need any maths
+numbers that the Detrytus computer is built on. You will not need any maths
 beyond adding and subtracting.</p>
 
 ## Digits are switches
@@ -128,12 +128,12 @@ possible answers: smaller, the same, or bigger. A binary computer finds out
 with yes-or-no tests, often two of them. A single trit holds all three
 answers at once: −, 0 or +.
 
-detrytus has an instruction that compares two numbers and gives back one
+Detrytus has an instruction that compares two numbers and gives back one
 trit, and another that jumps one of three ways depending on that trit.
 
 ## Bigger numbers
 
-Just as an ordinary computer groups 8 bits into a *byte*, detrytus groups 9
+Just as an ordinary computer groups 8 bits into a *byte*, Detrytus groups 9
 trits into a *tryte*. A byte has 256 possible values. A tryte has 19,683,
 from −9,841 to +9,841.
 
@@ -150,18 +150,18 @@ Since then almost every computer has been binary. A part with two states,
 off and on, is the simplest thing to build reliably out of electronics, and
 once binary had a head start, everything else was built around it.
 
-detrytus asks a what-if question: what would a ternary computer look like
+Detrytus asks a what-if question: what would a ternary computer look like
 if it had kept pace with fifty years of progress in ordinary ones? It
 exists as a detailed design and a program that pretends to be the machine,
 so it runs on an ordinary laptop. It even has its own operating system,
-[trylobite](/trylobite/), which is what sent you this page, and which you
+[Trylobite](/trylobite/), which is what sent you this page, and which you
 can [boot in your browser](/try/) right now.
 
 ## Where to go next
 
 <div class="next">
-<a href="/detrytus/"><strong>detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
-<a href="/trylobite/"><strong>trylobite</strong> The operating system: a Unix-like system with a shell, a network and a web server.</a>
-<a href="/filesystem/"><strong>How files are kept</strong> Why pulling the plug never leaves trylobite's files half written.</a>
-<a href="/try/"><strong>Try it</strong> Boot trylobite in your browser and type at its shell, with nothing to install.</a>
+<a href="/detrytus/"><strong>Detrytus</strong> The machine: what it can do, and how to run it yourself.</a>
+<a href="/trylobite/"><strong>Trylobite</strong> The operating system: a Unix-like system with a shell, a network and a web server.</a>
+<a href="/filesystem/"><strong>How files are kept</strong> Why pulling the plug never leaves Trylobite's files half written.</a>
+<a href="/try/"><strong>Try it</strong> Boot Trylobite in your browser and type at its shell, with nothing to install.</a>
 </div>

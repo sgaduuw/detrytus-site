@@ -1,0 +1,87 @@
+"""Checks on the built site, out/. `make test` builds it first."""
+
+import re
+import unittest
+from functools import cache
+from html.parser import HTMLParser
+from pathlib import Path
+
+OUT = Path(__file__).parent.parent / "out"
+# Elements that never have an end tag, so never hold text.
+VOID = {"area", "base", "br", "col", "hr", "img", "input", "link", "meta", "source", "wbr"}
+LITERAL = {"code", "pre", "script", "style"}
+SPOKEN_META = {"description", "og:title", "og:description", "og:site_name"}
+
+
+class Page(HTMLParser):
+    """What the checks need to know about one page."""
+
+    def __init__(self, text: str):
+        super().__init__()
+        self.links: list[str] = []
+        self.ids: set[str] = set()
+        self.prose = ""  # what a reader meets that is not literal code
+        self._open: list[str] = []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag not in VOID:
+            self._open.append(tag)
+        if "id" in attrs:
+            self.ids.add(attrs["id"])
+        for name in ("href", "src"):
+            if name in attrs:
+                self.links.append(attrs[name])
+        self.prose += f" {attrs.get('aria-label') or ''} "
+        if SPOKEN_META & {attrs.get("name"), attrs.get("property")}:
+            self.prose += f" {attrs['content']} "
+
+    def handle_startendtag(self, tag, attrs):  # <path/>, in the inlined SVGs
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID:
+            self._open.pop()
+
+    def handle_endtag(self, tag):
+        while self._open and self._open.pop() != tag:
+            pass
+
+    def handle_data(self, data):
+        if not LITERAL & set(self._open):
+            self.prose += data
+
+
+@cache
+def pages() -> dict[str, Page]:
+    found = {}
+    for path in sorted(OUT.rglob("index.html")):
+        where = path.parent.relative_to(OUT).as_posix()
+        url = "/" if where == "." else f"/{where}/"
+        found[url] = Page(path.read_text(encoding="utf-8"))
+    return found
+
+
+class Site(unittest.TestCase):
+    def test_internal_links_resolve(self):
+        for url, page in pages().items():
+            for link in page.links:
+                if link.startswith("#"):
+                    link = url + link
+                if not link.startswith("/"):
+                    continue
+                path, _, anchor = link.partition("#")
+                target = OUT / path.lstrip("/")
+                if path.endswith("/"):
+                    target /= "index.html"
+                self.assertTrue(target.is_file(), f"{url}: {link}")
+                if anchor:
+                    self.assertIn(anchor, pages()[path].ids, f"{url}: {link}")
+
+    def test_names_are_capitalised(self):
+        for url, page in pages().items():
+            found = re.findall(r".{0,30}\b(?:detrytus|trylobite)\b.{0,30}", page.prose)
+            self.assertEqual(found, [], url)
+
+
+if __name__ == "__main__":
+    unittest.main()

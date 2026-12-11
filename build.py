@@ -8,7 +8,7 @@ allows everything and points at the sitemap.
 
 An image written ![alt](img/NAME.svg "caption") is inlined as an <svg>
 in a <figure>, rather than linked. Two reasons, both about where the site
-is served from: trylobite's httpd answers one connection at a time, so
+is served from: Trylobite's httpd answers one connection at a time, so
 one request per page beats five, and an inlined SVG takes its colours
 from the page's stylesheet, so the illustrations follow light and dark
 mode with the text.
@@ -29,8 +29,8 @@ ROOT = Path(__file__).parent
 SITE_URL = os.environ.get("SITE_URL", "https://detrytus.eelcowesemann.nl").rstrip("/")
 NAV = [
     ("/", "Counting in threes"),
-    ("/detrytus/", "detrytus"),
-    ("/trylobite/", "trylobite"),
+    ("/detrytus/", "Detrytus"),
+    ("/trylobite/", "Trylobite"),
     ("/filesystem/", "Files"),
     ("/try/", "Try it"),
 ]
@@ -44,7 +44,7 @@ PAGE = """<!doctype html>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="detrytus">
+<meta property="og:site_name" content="Detrytus">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{canonical}">
@@ -54,16 +54,16 @@ PAGE = """<!doctype html>
 </head>
 <body>
 <header class="site">
-<a class="brand" href="/"><span class="glyphs" aria-hidden="true">+0&minus;</span> detrytus</a>
+<a class="brand" href="/"><span class="glyphs" aria-hidden="true">+0&minus;</span> Detrytus</a>
 <nav>{nav}</nav>
 </header>
 <main>
 {body}
 </main>
 <footer class="site">
-<p>This page was served by <a href="/trylobite/">trylobite</a>'s web server, running on
-<a href="/detrytus/">detrytus</a>, a balanced-ternary computer that exists only as a
-specification and an emulator.</p>
+<p>This page was served by <a href="/trylobite/">Trylobite</a>'s web server, running on
+<a href="/detrytus/">Detrytus</a>, a computer that counts in threes and exists only as a
+program.</p>
 <p> Brought to you by <a href="https://www.eelcowesemann.nl/" rel="me author">Eelco</a>.
 Text and illustrations are
 <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>;
