@@ -29,6 +29,7 @@ ROOT = Path(__file__).parent
 SITE_URL = os.environ.get("SITE_URL", "https://detrytus.eelcowesemann.nl").rstrip("/")
 NAV = [
     ("/balanced-ternary/", "Counting in threes"),
+    ("/instructions/", "Instructions"),
     ("/detrytus/", "Detrytus"),
     ("/trylobite/", "Trylobite"),
     ("/filesystem/", "Files"),

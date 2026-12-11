@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236">
+  <!-- One comparison gives one trit, and one jump goes three ways on it. -->
+  <rect class="panel" x="10" y="83" width="132" height="70" rx="8"/>
+  <rect class="line" x="10" y="83" width="132" height="70" rx="8" stroke-width="2"/>
+  <g class="line-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 118C200 118 190 40 262 40M254 33l8 7-8 7"/>
+    <path d="M142 118H262M254 111l8 7-8 7"/>
+    <path d="M142 118C200 118 190 196 262 196M254 189l8 7-8 7"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="ink" x="76" y="113" font-size="16">compare guess</text>
+    <text class="ink" x="76" y="134" font-size="16">with secret</text>
+    <text class="plus mono" x="294" y="51" font-size="34" font-weight="700">+</text>
+    <text class="zero mono" x="294" y="129" font-size="34" font-weight="700">0</text>
+    <text class="minus mono" x="294" y="207" font-size="34" font-weight="700">&#8722;</text>
+  </g>
+  <text class="ink" x="328" y="38" font-size="18" font-weight="700">guess lower</text>
+  <text class="muted" x="328" y="58" font-size="15">it was too high</text>
+  <text class="ink" x="328" y="116" font-size="18" font-weight="700">found it</text>
+  <text class="muted" x="328" y="136" font-size="15">they are the same</text>
+  <text class="ink" x="328" y="194" font-size="18" font-weight="700">guess higher</text>
+  <text class="muted" x="328" y="214" font-size="15">it was too low</text>
+</svg>

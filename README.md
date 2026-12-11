@@ -16,6 +16,7 @@ emulator, behind a caching proxy.
 | `tests/` | checks on the built site (`make test`) |
 | `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/` |
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
+| `examples/` | the Detrytus program the Instructions page links to |
 | `static/` | copied as is: the stylesheet, the switches' script and the favicon |
 | `build.py` | renders `content/` into `out/`, with `sitemap.xml` and `robots.txt` |
 | `Makefile` | builds the site, a Trylobite disk serving it, and boots that disk |

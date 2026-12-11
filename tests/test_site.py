@@ -11,7 +11,14 @@ OUT = Path(__file__).parent.parent / "out"
 VOID = {"area", "base", "br", "col", "hr", "img", "input", "link", "meta", "source", "wbr"}
 LITERAL = {"code", "pre", "script", "style"}
 # The menu, in reading order.
-MENU = ["/balanced-ternary/", "/detrytus/", "/trylobite/", "/filesystem/", "/try/"]
+MENU = [
+    "/balanced-ternary/",
+    "/instructions/",
+    "/detrytus/",
+    "/trylobite/",
+    "/filesystem/",
+    "/try/",
+]
 SPOKEN_META = {"description", "og:title", "og:description", "og:site_name"}
 
 
