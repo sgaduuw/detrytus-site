@@ -26,6 +26,7 @@ READING_ORDER = [
     "/balanced-ternary/",
     "/instructions/",
     "/instruction-design/",
+    "/instruction-history/",
     "/detrytus/",
     "/trylobite/",
     "/filesystem/",
@@ -132,6 +133,8 @@ class Site(unittest.TestCase):
     def test_chain(self):
         """The deeper pages lead on from the page before them."""
         self.assertIn("/instruction-design/", pages()["/instructions/"].body_links)
+        self.assertIn("/instruction-history/", pages()["/instruction-design/"].body_links)
+        self.assertIn("/detrytus/", pages()["/instruction-history/"].body_links)
 
     def test_home_leads_to_every_page(self):
         self.assertLessEqual(set(MENU), set(pages()["/"].body_links))

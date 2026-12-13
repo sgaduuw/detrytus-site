@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200">
+  <!-- The Setun gave counting in threes, RISC-V the shape; both lead to Detrytus. -->
+  <rect class="panel" x="10" y="14" width="200" height="70" rx="8"/>
+  <rect class="line" x="10" y="14" width="200" height="70" rx="8" stroke-width="2"/>
+  <text class="ink" x="110" y="42" font-size="17" font-weight="700" text-anchor="middle">Setun, 1958</text>
+  <text class="muted" x="110" y="66" font-size="15" text-anchor="middle">counting in threes</text>
+  <rect class="panel" x="10" y="116" width="200" height="70" rx="8"/>
+  <rect class="line" x="10" y="116" width="200" height="70" rx="8" stroke-width="2"/>
+  <text class="ink" x="110" y="144" font-size="17" font-weight="700" text-anchor="middle">RISC-V, 2010</text>
+  <text class="muted" x="110" y="168" font-size="15" text-anchor="middle">the shape of a modern one</text>
+  <g class="line-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M210 49C280 49 280 100 342 100M334 93l8 7-8 7"/>
+    <path d="M210 151C280 151 280 100 342 100"/>
+  </g>
+  <rect class="panel" x="350" y="65" width="160" height="70" rx="8"/>
+  <rect class="line" x="350" y="65" width="160" height="70" rx="8" stroke-width="2.5"/>
+  <text class="ink" x="430" y="94" font-size="18" font-weight="700" text-anchor="middle">Detrytus</text>
+  <text class="muted" x="430" y="117" font-size="15" text-anchor="middle">2026</text>
+</svg>
