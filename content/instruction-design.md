@@ -57,11 +57,12 @@ until it has read this one to the end.
 
 ![Two rows of instructions. In the top row they have different lengths, so the start of each one is only known after reading the one before it, marked with question marks. In the bottom row every instruction is one word long, so every start is known in advance: one word, two words, three words further on.](img/lengths.svg "Mixed lengths pack tighter, but every start is a question. Equal lengths: every start is known.")
 
-Detrytus makes every instruction exactly one word, so the next one is
-always one word further on. Each word is cut into parts in a fixed way.
+Detrytus makes every instruction exactly one word (it has short ones too,
+but two of them share a word, as you will see further down), so the next
+one is always one word further on. Each word is cut into parts in a fixed way.
 Here is `add a0, s0, s1` from the Instructions page:
 
-![The instruction add a0, s0, s1 as one word of 27 trits, cut into parts and numbered from the right. 1: the 5 trits at the right end are 0000+, the number 1, which means add. 2: the next 3 trits are 00+, drawer 1, which is a0, where the answer goes. 3: 00−, drawer −1, which is s0, the first number. 4: 0−+, drawer −2, which is s1, the second number. The 13 trits on the left are all 0: add does not use them.](img/fields.svg "One instruction, one word, read from the right: what to do, then which drawers.")
+![The instruction add a0, s0, s1 as one word of 27 trits, cut into parts and numbered in the order the instruction is written. 1: the 5 trits at the right end are 0000+, the number 1, which means add. 2: the next 3 trits are 00+, drawer 1, which is a0, where the answer goes. 3: 00−, drawer −1, which is s0, the first number. 4: 0−+, drawer −2, which is s1, the second number. The 13 trits on the left are all 0: add does not use them.](img/fields.svg "One instruction, one word, its parts numbered in the order you say it: add a0, s0, s1.")
 
 Every part is a number, written in trits. The names are only for people:
 `a0` is drawer 1, `s0` is drawer −1 and `s1` is drawer −2, and each kind of
@@ -107,23 +108,23 @@ runs on all of them. Such a design and its machines are a *family*.
 
 ![One written design on the left, with arrows to three different computers that all follow it: a laptop, a desktop and a server, each made by a different company. A program written for the design runs on each of them.](img/family.svg "One design, many machines. A program written for the design runs on every one of them.")
 
-You have met members of the big families without knowing it. Most desktop
-and laptop computers of the last decades follow *x86* (said "ex eighty-six"),
-from Intel and AMD, and most phones follow *Arm*, from the company of that
-name. A program for one family does not run, as it is, on a machine of the other.
+You have met members of the big families without knowing it. Almost every
+phone follows *Arm*, a design from the company of the same name, and many
+laptops and desktops follow another family, *x86* (said "ex eighty-six").
+A program for one family does not run, as it is, on a machine of the other.
 
 ## RISC-V
 
-The newest well-known family is different. *RISC-V* (said "risk five")
-began in 2010 at the University of California, Berkeley, as a research
-project. RISC stands for *reduced instruction set computer*: the
-simple-steps road from above. And RISC-V is open: anyone may make a machine
-that follows it, free of charge.
+A third family is different. *RISC-V* (said "risk five") began in 2010 at
+the University of California, Berkeley, as a research project. *RISC* is
+the name for the simple-steps road from above, and RISC-V is the fifth
+design of that kind to come from Berkeley. It is open: anyone may make a
+machine that follows it, free of charge.
 
 It is built in layers. There is a small base, the instructions every
 RISC-V machine has, and optional *extensions* on top, each named by a
-letter: M for multiplying and dividing, F and D for numbers with a decimal
-point, C for shorter instructions, and more. A builder picks the ones they
+letter: M for multiplying and dividing, F and D for numbers with a
+fraction part, such as 2.5, C for shorter instructions, and more. A builder picks the ones they
 need. (Shorter instructions bring back the question of where the next one
 starts. Detrytus answers it its own way: two short instructions share one
 word, so every word is still one step further on.)
@@ -135,19 +136,17 @@ means making hundreds of small decisions and finding out later which were
 wrong. Borrowing RISC-V's answers means starting from decisions other
 people have already checked.
 
-Detrytus borrowed a great deal: drawer 0 that always holds zero, and the
-load/store road, are both RISC-V's. It also changed a great deal, because
-RISC-V was made for a machine that counts in twos: it has no jump that goes
-three ways, and no trits.
+Detrytus shares a great deal with it: a drawer 0 that always holds zero,
+and the load/store road. In places it took RISC-V's rules outright. It also
+changed a great deal, because RISC-V was made for a machine that counts in
+twos: it has no jump that goes three ways, and no trits.
 
 ## If you know processors {#processors}
 
-The simple-steps road is RISC, as opposed to the CISC of x86, whose
-instructions vary in length and may work on memory directly. RISC-V's base
-is RV32I or RV64I, and its lettered extensions are gathered into
+RISC-V's base is a set such as RV32I or RV64I, and its lettered extensions are gathered into
 *profiles*, such as RVA23, so that software can rely on a known set being
-present. Detrytus has no optional parts at all: every instruction is
-mandatory. Its full specification is
+present. Detrytus has no optional parts so far: every instruction is mandatory,
+and one optional part (vectors) is planned. Its full specification is
 [`docs/isa.md`](https://github.com/sgaduuw/detrytus/blob/main/docs/isa.md).
 
 ## Where to go next

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 176">
   <!-- add a0, s0, s1 as one 27-trit word, the most significant trit on the left:
        13 unused trits, then rs2 (s1 = r-2), rs1 (s0 = r-1), rd (a0 = r1) and the opcode (add = 1).
-       Parts are numbered from the right, the order the instruction is read in. -->
+       Parts are numbered in the order the instruction is written: add a0, s0, s1. -->
   <rect class="panel" x="8" y="36" width="146" height="40" rx="6"/>
   <rect class="line-muted" x="8" y="36" width="146" height="40" rx="6" stroke-width="1.5"/>
   <text class="zero mono" x="81" y="62" font-size="15" text-anchor="middle" letter-spacing="1">0000000000000</text>
