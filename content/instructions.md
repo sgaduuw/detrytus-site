@@ -192,6 +192,7 @@ detrytus run examples/hello.s
 ## Where to go next
 
 <div class="next">
+<a href="/instruction-design/"><strong>Designing an instruction set</strong> Who chose these steps, what they had to decide, and where they borrowed from.</a>
 <a href="/detrytus/"><strong>Detrytus</strong> The machine that follows these instructions, and how to run it yourself.</a>
 <a href="/try/"><strong>Try it</strong> Boot a whole system made of them, in your browser.</a>
 </div>
