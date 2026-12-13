@@ -36,6 +36,21 @@ NAV = [
     ("/try/", "Try it"),
 ]
 
+# Every page, in the order to read them. The menu is the subset NAV names;
+# the deeper pages, reached by links, sit after the page that leads to
+# them. The sitemap follows this order, and a page missing from it stops
+# the build rather than landing at the end.
+READING_ORDER = [
+    "/",
+    "/balanced-ternary/",
+    "/instructions/",
+    "/instruction-design/",
+    "/detrytus/",
+    "/trylobite/",
+    "/filesystem/",
+    "/try/",
+]
+
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -138,9 +153,7 @@ def sitemap(urls: list[str]) -> str:
     """Every page's absolute URL, in the sitemaps.org format. No lastmod:
     the image builds without git history, and a guessed date is worse than
     none."""
-    # The home page, then the menu's order, which is the order to read in.
-    order = ["/", *(href for href, _ in NAV)]
-    urls = sorted(urls, key=lambda u: order.index(u) if u in order else len(order))
+    urls = sorted(urls, key=READING_ORDER.index)
     entries = "".join(f"<url><loc>{html.escape(SITE_URL + url)}</loc></url>\n" for url in urls)
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -166,6 +179,8 @@ def main() -> None:
         target.write_text(page, encoding="utf-8")
         print(f"{url} -> {target.relative_to(out)} ({target.stat().st_size} bytes)")
         urls.append(url)
+    if missing := sorted(set(urls) - set(READING_ORDER)):
+        sys.exit(f"not in READING_ORDER: {', '.join(missing)}")
     (out / "sitemap.xml").write_text(sitemap(urls), encoding="utf-8")
     (out / "robots.txt").write_text(robots(), encoding="utf-8")
 

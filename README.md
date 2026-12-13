@@ -3,7 +3,8 @@
 The website about [Detrytus](https://github.com/sgaduuw/detrytus), a
 balanced-ternary computer, and [Trylobite](https://github.com/sgaduuw/trylobite),
 the operating system written for it. It is written to be
-read in the menu's order, starting from an illustrated introduction to
+read in order (the menu's, with a few deeper pages reached by links
+from the page before them), starting from an illustrated introduction to
 balanced ternary, by readers with no maths or computing background.
 
 The site is served by Trylobite itself: its `httpd`, on a Detrytus
@@ -14,7 +15,7 @@ emulator, behind a caching proxy.
 | Path | Contents |
 |------|----------|
 | `tests/` | checks on the built site (`make test`) |
-| `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/` |
+| `content/` | the pages, in Markdown: `index.md` is `/`, `NAME.md` is `/NAME/`; every page is listed in `READING_ORDER` in `build.py` |
 | `img/` | the illustrations, SVG, inlined into the pages at build time |
 | `examples/` | the Detrytus program the Instructions page links to |
 | `static/` | copied as is: the stylesheet, the switches' script and the favicon |
@@ -96,6 +97,10 @@ the kill.
 
 ## Writing
 
+- Illustrate wherever there is a good reason: a structure, a layout, a
+  sequence or a comparison that a reader would otherwise have to hold in
+  their head. Pictures often say what words struggle to. There is no
+  quota, and no decoration either.
 - An image written `![alt](img/NAME.svg "caption")` is inlined, not linked:
   Trylobite's httpd answers one connection at a time, so a page is one
   request, and an inlined SVG takes its colours from the stylesheet, so it

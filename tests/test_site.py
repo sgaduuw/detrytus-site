@@ -19,6 +19,18 @@ MENU = [
     "/filesystem/",
     "/try/",
 ]
+# Every page, in the order to read them: the menu's pages, with the deeper
+# pages that are reached by links placed after the page that leads to them.
+READING_ORDER = [
+    "/",
+    "/balanced-ternary/",
+    "/instructions/",
+    "/instruction-design/",
+    "/detrytus/",
+    "/trylobite/",
+    "/filesystem/",
+    "/try/",
+]
 SPOKEN_META = {"description", "og:title", "og:description", "og:site_name"}
 
 
@@ -105,7 +117,21 @@ class Site(unittest.TestCase):
     def test_sitemap_order(self):
         sitemap = (OUT / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>https?://[^/]+([^<]*)</loc>", sitemap)
-        self.assertEqual(locs, ["/", *MENU])
+        self.assertEqual(locs, READING_ORDER)
+
+    def test_every_page_is_reachable_from_home(self):
+        reached, todo = {"/"}, ["/"]
+        while todo:
+            for link in pages()[todo.pop()].body_links:
+                path = link.partition("#")[0]
+                if path.startswith("/") and path in pages() and path not in reached:
+                    reached.add(path)
+                    todo.append(path)
+        self.assertEqual(reached, set(pages()))
+
+    def test_chain(self):
+        """The deeper pages lead on from the page before them."""
+        self.assertIn("/instruction-design/", pages()["/instructions/"].body_links)
 
     def test_home_leads_to_every_page(self):
         self.assertLessEqual(set(MENU), set(pages()["/"].body_links))
