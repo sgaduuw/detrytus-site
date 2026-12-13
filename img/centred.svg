@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200">
+  <!-- A word at address 0: start-based covers 0, 1, 2; centred covers −1, 0, +1, and the word at 3 covers 2, 3, 4. -->
+  <text class="ink" x="20" y="26" font-size="16" font-weight="700">Binary style: from the address on</text>
+  <rect class="panel" x="20" y="38" width="48" height="34"/>
+  <text class="muted mono" x="44" y="60" font-size="14" text-anchor="middle">&#8722;3</text>
+  <rect class="panel" x="68" y="38" width="48" height="34"/>
+  <text class="muted mono" x="92" y="60" font-size="14" text-anchor="middle">&#8722;2</text>
+  <rect class="panel" x="116" y="38" width="48" height="34"/>
+  <text class="muted mono" x="140" y="60" font-size="14" text-anchor="middle">&#8722;1</text>
+  <rect class="panel" x="164" y="38" width="48" height="34"/>
+  <text class="muted mono" x="188" y="60" font-size="14" text-anchor="middle">0</text>
+  <rect class="panel" x="212" y="38" width="48" height="34"/>
+  <text class="muted mono" x="236" y="60" font-size="14" text-anchor="middle">+1</text>
+  <rect class="panel" x="260" y="38" width="48" height="34"/>
+  <text class="muted mono" x="284" y="60" font-size="14" text-anchor="middle">+2</text>
+  <rect class="panel" x="308" y="38" width="48" height="34"/>
+  <text class="muted mono" x="332" y="60" font-size="14" text-anchor="middle">+3</text>
+  <rect class="panel" x="356" y="38" width="48" height="34"/>
+  <text class="muted mono" x="380" y="60" font-size="14" text-anchor="middle">+4</text>
+  <rect class="panel" x="404" y="38" width="48" height="34"/>
+  <text class="muted mono" x="428" y="60" font-size="14" text-anchor="middle">+5</text>
+  <rect class="panel" x="452" y="38" width="48" height="34"/>
+  <text class="muted mono" x="476" y="60" font-size="14" text-anchor="middle">+6</text>
+  <rect class="line-muted" x="20" y="38" width="480" height="34" stroke-width="1"/>
+  <rect class="line" x="166" y="40" width="140" height="30" rx="4" stroke-width="3"/>
+  <path class="line" d="M188 82V74M183 79l5-5 5 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="ink" x="188" y="98" font-size="13" text-anchor="middle">word at 0</text>
+  <text class="ink" x="20" y="118" font-size="16" font-weight="700">Detrytus: around the address</text>
+  <rect class="panel" x="20" y="130" width="48" height="34"/>
+  <text class="muted mono" x="44" y="152" font-size="14" text-anchor="middle">&#8722;3</text>
+  <rect class="panel" x="68" y="130" width="48" height="34"/>
+  <text class="muted mono" x="92" y="152" font-size="14" text-anchor="middle">&#8722;2</text>
+  <rect class="panel" x="116" y="130" width="48" height="34"/>
+  <text class="muted mono" x="140" y="152" font-size="14" text-anchor="middle">&#8722;1</text>
+  <rect class="panel" x="164" y="130" width="48" height="34"/>
+  <text class="muted mono" x="188" y="152" font-size="14" text-anchor="middle">0</text>
+  <rect class="panel" x="212" y="130" width="48" height="34"/>
+  <text class="muted mono" x="236" y="152" font-size="14" text-anchor="middle">+1</text>
+  <rect class="panel" x="260" y="130" width="48" height="34"/>
+  <text class="muted mono" x="284" y="152" font-size="14" text-anchor="middle">+2</text>
+  <rect class="panel" x="308" y="130" width="48" height="34"/>
+  <text class="muted mono" x="332" y="152" font-size="14" text-anchor="middle">+3</text>
+  <rect class="panel" x="356" y="130" width="48" height="34"/>
+  <text class="muted mono" x="380" y="152" font-size="14" text-anchor="middle">+4</text>
+  <rect class="panel" x="404" y="130" width="48" height="34"/>
+  <text class="muted mono" x="428" y="152" font-size="14" text-anchor="middle">+5</text>
+  <rect class="panel" x="452" y="130" width="48" height="34"/>
+  <text class="muted mono" x="476" y="152" font-size="14" text-anchor="middle">+6</text>
+  <rect class="line-muted" x="20" y="130" width="480" height="34" stroke-width="1"/>
+  <rect class="line" x="118" y="132" width="140" height="30" rx="4" stroke-width="3"/>
+  <path class="line" d="M188 174V166M183 171l5-5 5 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="ink" x="188" y="190" font-size="13" text-anchor="middle">word at 0</text>
+  <rect class="line" x="262" y="132" width="140" height="30" rx="4" stroke-width="3"/>
+  <path class="line" d="M332 174V166M327 171l5-5 5 5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="ink" x="332" y="190" font-size="13" text-anchor="middle">word at +3</text>
+</svg>

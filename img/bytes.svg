@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170">
+  <!-- A 32-bit number kept the binary way: 4 bytes, each in a tryte of its own. -->
+  <text class="ink" x="10" y="22" font-size="15" font-weight="700">one binary number, kept as 4 bytes</text>
+  <g text-anchor="middle">
+    <rect class="panel" x="10" y="36" width="118" height="44" rx="4"/>
+    <rect class="line" x="10" y="36" width="118" height="44" rx="4" stroke-width="2"/>
+    <text class="ink mono" x="69" y="63" font-size="14">byte 1</text>
+    <rect class="panel" x="138" y="36" width="118" height="44" rx="4"/>
+    <rect class="line" x="138" y="36" width="118" height="44" rx="4" stroke-width="2"/>
+    <text class="ink mono" x="197" y="63" font-size="14">byte 2</text>
+    <rect class="panel" x="266" y="36" width="118" height="44" rx="4"/>
+    <rect class="line" x="266" y="36" width="118" height="44" rx="4" stroke-width="2"/>
+    <text class="ink mono" x="325" y="63" font-size="14">byte 3</text>
+    <rect class="panel" x="394" y="36" width="118" height="44" rx="4"/>
+    <rect class="line" x="394" y="36" width="118" height="44" rx="4" stroke-width="2"/>
+    <text class="ink mono" x="453" y="63" font-size="14">byte 4</text>
+    <text class="muted" x="69" y="100" font-size="13">in a tryte</text>
+    <text class="muted" x="197" y="100" font-size="13">in a tryte</text>
+    <text class="muted" x="325" y="100" font-size="13">in a tryte</text>
+    <text class="muted" x="453" y="100" font-size="13">in a tryte</text>
+  </g>
+  <text class="muted" x="10" y="134" font-size="14">before 0.14: many steps to join them into one number</text>
+  <text class="ink" x="10" y="158" font-size="14" font-weight="700">since 0.14: one instruction</text>
+</svg>

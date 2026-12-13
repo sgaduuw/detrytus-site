@@ -139,7 +139,8 @@ people have already checked.
 Detrytus shares a great deal with it: a drawer 0 that always holds zero,
 and the load/store road. In places it took RISC-V's rules outright. It also
 changed a great deal, because RISC-V was made for a machine that counts in
-twos: it has no jump that goes three ways, and no trits.
+twos: it has no jump that goes three ways, and no trits. The next page
+tells that story.
 
 ## If you know processors {#processors}
 
@@ -152,6 +153,7 @@ and one optional part (vectors) is planned. Its full specification is
 ## Where to go next
 
 <div class="next">
+<a href="/instruction-history/"><strong>Where Detrytus's instructions come from</strong> What it took from RISC-V, what counting in threes changed, and where binary came back in.</a>
 <a href="/detrytus/"><strong>Detrytus</strong> The machine this instruction set describes, and how to run it yourself.</a>
 <a href="/try/"><strong>Try it</strong> Boot a whole system made of these instructions, in your browser.</a>
 </div>

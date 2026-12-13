@@ -45,6 +45,7 @@ READING_ORDER = [
     "/balanced-ternary/",
     "/instructions/",
     "/instruction-design/",
+    "/instruction-history/",
     "/detrytus/",
     "/trylobite/",
     "/filesystem/",

@@ -106,6 +106,8 @@ specified in
 [`docs/isa.md`](https://github.com/sgaduuw/detrytus/blob/main/docs/isa.md),
 and the reasons behind the design are in
 [`CONTEXT.md`](https://github.com/sgaduuw/detrytus/blob/main/CONTEXT.md).
+How the instruction set got its shape is told on
+[Where Detrytus's instructions come from](/instruction-history/).
 
 ## Where to go next
 
