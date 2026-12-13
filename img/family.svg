@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230">
+  <!-- One written design, three computers from different makers that follow it. -->
+  <rect class="panel" x="20" y="55" width="110" height="130" rx="6"/>
+  <rect class="line" x="20" y="55" width="110" height="130" rx="6" stroke-width="2"/>
+  <g class="line-muted" stroke-width="2" stroke-linecap="round">
+    <path d="M38 82H112M38 98H112M38 114H96M38 130H112M38 146H104M38 162H88"/>
+  </g>
+  <text class="ink" x="75" y="210" font-size="16" font-weight="700" text-anchor="middle">the design</text>
+  <text class="muted" x="75" y="40" font-size="14" text-anchor="middle">a document</text>
+  <g class="line-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 120C190 120 190 40 262 40M254 33l8 7-8 7"/>
+    <path d="M130 120H262M254 113l8 7-8 7"/>
+    <path d="M130 120C190 120 190 200 262 200M254 193l8 7-8 7"/>
+  </g>
+  <g class="line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- a laptop -->
+    <rect x="278" y="20" width="50" height="32" rx="3"/>
+    <path d="M270 58H336"/>
+    <!-- a desktop: a screen on a stand -->
+    <rect x="276" y="98" width="54" height="34" rx="3"/>
+    <path d="M303 132V142M291 142H315"/>
+    <!-- a server: stacked boxes -->
+    <rect x="280" y="180" width="46" height="12" rx="2"/>
+    <rect x="280" y="194" width="46" height="12" rx="2"/>
+    <rect x="280" y="208" width="46" height="12" rx="2"/>
+  </g>
+  <text class="ink" x="352" y="38" font-size="16" font-weight="700">a laptop</text>
+  <text class="muted" x="352" y="58" font-size="14">from one company</text>
+  <text class="ink" x="352" y="116" font-size="16" font-weight="700">a desktop</text>
+  <text class="muted" x="352" y="136" font-size="14">from another</text>
+  <text class="ink" x="352" y="196" font-size="16" font-weight="700">a server</text>
+  <text class="muted" x="352" y="216" font-size="14">from a third</text>
+</svg>
