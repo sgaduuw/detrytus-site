@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 322">
-  <!-- ISA versions 0.1 (18 Nov 2026) to 0.17 (13 Dec 2026). Filled dots: where binary entered, was kept out, or the view on it was written down. -->
+  <!-- ISA versions 0.1 (18 Nov 2026) to 0.17 (13 Dec 2026). Filled dots: where binary came in or was kept out. -->
   <circle class="line" cx="18" cy="16" r="6" stroke-width="2"/>
   <text class="muted" x="30" y="21" font-size="13">a version</text>
   <circle class="ink" cx="118" cy="16" r="6"/>
@@ -37,7 +37,8 @@
   <text class="ink mono" x="100" y="261" font-size="14" font-weight="700">0.16</text>
   <text class="muted" x="214" y="261" font-size="14">dividing by zero stops the program</text>
   <text class="muted" x="70" y="295" font-size="14" text-anchor="end">13 Dec</text>
-  <circle class="ink" cx="84" cy="290" r="7"/>
+  <circle class="panel" cx="84" cy="290" r="7"/>
+  <circle class="line" cx="84" cy="290" r="7" stroke-width="2"/>
   <text class="ink mono" x="100" y="295" font-size="14" font-weight="700">0.17</text>
-  <text class="ink" x="214" y="295" font-size="14">cores side by side; the view on binary written down</text>
+  <text class="muted" x="214" y="295" font-size="14">cores side by side</text>
 </svg>

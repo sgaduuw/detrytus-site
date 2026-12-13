@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200">
-  <!-- A word at address 0: start-based covers 0, 1, 2; centred covers -1, 0, +1, and the word at 3 covers 2, 3, 4. -->
+  <!-- A word at address 0: start-based covers 0, 1, 2; centred covers −1, 0, +1, and the word at 3 covers 2, 3, 4. -->
   <text class="ink" x="20" y="26" font-size="16" font-weight="700">Binary style: from the address on</text>
   <rect class="panel" x="20" y="38" width="48" height="34"/>
   <text class="muted mono" x="44" y="60" font-size="14" text-anchor="middle">&#8722;3</text>
