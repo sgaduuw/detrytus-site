@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 322">
-  <!-- ISA versions 0.1 (18 Nov 2026) to 0.17 (13 Dec 2026). Filled dots: where binary entered, was kept out, or the stance on it was recorded. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 590 322">
+  <!-- ISA versions 0.1 (18 Nov 2026) to 0.17 (13 Dec 2026). Filled dots: where binary entered, was kept out, or the view on it was written down. -->
   <circle class="line" cx="18" cy="16" r="6" stroke-width="2"/>
   <text class="muted" x="30" y="21" font-size="13">a version</text>
   <circle class="ink" cx="118" cy="16" r="6"/>
@@ -8,7 +8,7 @@
   <text class="muted" x="70" y="57" font-size="14" text-anchor="end">18 Nov</text>
   <circle class="ink" cx="84" cy="52" r="7"/>
   <text class="ink mono" x="100" y="57" font-size="14" font-weight="700">0.1 to 0.4</text>
-  <text class="ink" x="214" y="57" font-size="14">first draft; Linux dropped; bit operations</text>
+  <text class="ink" x="214" y="57" font-size="14">first draft; Linux dropped; bits; address book</text>
   <text class="muted" x="70" y="91" font-size="14" text-anchor="end">20 Nov</text>
   <circle class="panel" cx="84" cy="86" r="7"/>
   <circle class="line" cx="84" cy="86" r="7" stroke-width="2"/>
@@ -18,15 +18,15 @@
   <circle class="panel" cx="84" cy="120" r="7"/>
   <circle class="line" cx="84" cy="120" r="7" stroke-width="2"/>
   <text class="ink mono" x="100" y="125" font-size="14" font-weight="700">0.6 to 0.11</text>
-  <text class="muted" x="214" y="125" font-size="14">waiting for a change; short instructions, measured</text>
+  <text class="muted" x="214" y="125" font-size="14">short instructions, measured</text>
   <text class="muted" x="70" y="159" font-size="14" text-anchor="end">25 Nov</text>
   <circle class="ink" cx="84" cy="154" r="7"/>
   <text class="ink mono" x="100" y="159" font-size="14" font-weight="700">0.12</text>
-  <text class="ink" x="214" y="159" font-size="14">ternary fractions; binary ones kept out</text>
+  <text class="ink" x="214" y="159" font-size="14">fractions in threes built; binary ones kept out</text>
   <text class="muted" x="70" y="193" font-size="14" text-anchor="end">4 Dec</text>
   <circle class="ink" cx="84" cy="188" r="7"/>
   <text class="ink mono" x="100" y="193" font-size="14" font-weight="700">0.13, 0.14</text>
-  <text class="ink" x="214" y="193" font-size="14">a longer clock; binary loads and stores</text>
+  <text class="ink" x="214" y="193" font-size="14">a clock that lasts; binary loads and stores</text>
   <text class="muted" x="70" y="227" font-size="14" text-anchor="end">5 Dec</text>
   <circle class="ink" cx="84" cy="222" r="7"/>
   <text class="ink mono" x="100" y="227" font-size="14" font-weight="700">0.15</text>
@@ -39,5 +39,5 @@
   <text class="muted" x="70" y="295" font-size="14" text-anchor="end">13 Dec</text>
   <circle class="ink" cx="84" cy="290" r="7"/>
   <text class="ink mono" x="100" y="295" font-size="14" font-weight="700">0.17</text>
-  <text class="ink" x="214" y="295" font-size="14">cores side by side; the stance recorded</text>
+  <text class="ink" x="214" y="295" font-size="14">cores side by side; the view on binary written down</text>
 </svg>

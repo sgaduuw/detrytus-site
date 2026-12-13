@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200">
+  <!-- Two programs both use place 100; each one's table sends it to a different real place. -->
+  <g text-anchor="middle">
+    <text class="ink" x="70" y="22" font-size="15" font-weight="700">the programs</text>
+    <text class="ink" x="270" y="22" font-size="15" font-weight="700">their tables</text>
+    <text class="ink" x="460" y="22" font-size="15" font-weight="700">the real cupboard</text>
+  </g>
+  <rect class="panel" x="10" y="40" width="120" height="56" rx="6"/>
+  <rect class="line" x="10" y="40" width="120" height="56" rx="6" stroke-width="2"/>
+  <text class="ink" x="70" y="63" font-size="15" text-anchor="middle">program A</text>
+  <text class="muted mono" x="70" y="84" font-size="14" text-anchor="middle">place 100</text>
+  <rect class="panel" x="10" y="124" width="120" height="56" rx="6"/>
+  <rect class="line" x="10" y="124" width="120" height="56" rx="6" stroke-width="2"/>
+  <text class="ink" x="70" y="147" font-size="15" text-anchor="middle">program B</text>
+  <text class="muted mono" x="70" y="168" font-size="14" text-anchor="middle">place 100</text>
+  <rect class="panel" x="200" y="44" width="140" height="48" rx="4"/>
+  <rect class="line-muted" x="200" y="44" width="140" height="48" rx="4" stroke-width="2"/>
+  <text class="ink mono" x="270" y="73" font-size="14" text-anchor="middle">100 &#8594; 5,000</text>
+  <rect class="panel" x="200" y="128" width="140" height="48" rx="4"/>
+  <rect class="line-muted" x="200" y="128" width="140" height="48" rx="4" stroke-width="2"/>
+  <text class="ink mono" x="270" y="157" font-size="14" text-anchor="middle">100 &#8594; 7,000</text>
+  <rect class="panel" x="400" y="36" width="120" height="148" rx="6"/>
+  <rect class="line" x="400" y="36" width="120" height="148" rx="6" stroke-width="2"/>
+  <text class="ink mono" x="460" y="73" font-size="14" text-anchor="middle">5,000</text>
+  <text class="ink mono" x="460" y="157" font-size="14" text-anchor="middle">7,000</text>
+  <path class="line-muted" d="M408 110H512" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g class="line-muted" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 68H192M184 61l8 7-8 7"/>
+    <path d="M130 152H192M184 145l8 7-8 7"/>
+    <path d="M340 68H420M412 61l8 7-8 7"/>
+    <path d="M340 152H420M412 145l8 7-8 7"/>
+  </g>
+</svg>

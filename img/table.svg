@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220">
+  <!-- The tmin table: each box holds the smaller of its row trit and column trit. -->
+  <text class="muted" x="180" y="20" font-size="14" text-anchor="middle">second trit</text>
+  <text class="muted" x="22" y="140" font-size="14" text-anchor="middle" transform="rotate(-90 22 140)">first trit</text>
+  <text class="minus mono" x="130" y="48" font-size="20" font-weight="700" text-anchor="middle">&#8722;</text>
+  <text class="zero mono" x="180" y="48" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <text class="plus mono" x="230" y="48" font-size="20" font-weight="700" text-anchor="middle">+</text>
+  <text class="minus mono" x="87" y="92" font-size="20" font-weight="700" text-anchor="middle">&#8722;</text>
+  <rect class="panel" x="105" y="60" width="50" height="50"/>
+  <text class="minus mono" x="130" y="93" font-size="22" font-weight="700" text-anchor="middle">&#8722;</text>
+  <rect class="panel" x="155" y="60" width="50" height="50"/>
+  <text class="minus mono" x="180" y="93" font-size="22" font-weight="700" text-anchor="middle">&#8722;</text>
+  <rect class="panel" x="205" y="60" width="50" height="50"/>
+  <text class="minus mono" x="230" y="93" font-size="22" font-weight="700" text-anchor="middle">&#8722;</text>
+  <text class="zero mono" x="87" y="142" font-size="20" font-weight="700" text-anchor="middle">0</text>
+  <rect class="panel" x="105" y="110" width="50" height="50"/>
+  <text class="minus mono" x="130" y="143" font-size="22" font-weight="700" text-anchor="middle">&#8722;</text>
+  <rect class="panel" x="155" y="110" width="50" height="50"/>
+  <text class="zero mono" x="180" y="143" font-size="22" font-weight="700" text-anchor="middle">0</text>
+  <rect class="panel" x="205" y="110" width="50" height="50"/>
+  <text class="zero mono" x="230" y="143" font-size="22" font-weight="700" text-anchor="middle">0</text>
+  <text class="plus mono" x="87" y="192" font-size="20" font-weight="700" text-anchor="middle">+</text>
+  <rect class="panel" x="105" y="160" width="50" height="50"/>
+  <text class="minus mono" x="130" y="193" font-size="22" font-weight="700" text-anchor="middle">&#8722;</text>
+  <rect class="panel" x="155" y="160" width="50" height="50"/>
+  <text class="zero mono" x="180" y="193" font-size="22" font-weight="700" text-anchor="middle">0</text>
+  <rect class="panel" x="205" y="160" width="50" height="50"/>
+  <text class="plus mono" x="230" y="193" font-size="22" font-weight="700" text-anchor="middle">+</text>
+  <rect class="line" x="105" y="60" width="150" height="150" stroke-width="2"/>
+  <path class="line-muted" d="M155 60V210M205 60V210M105 110H255M105 160H255" stroke-width="1"/>
+</svg>
