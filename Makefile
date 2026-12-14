@@ -7,6 +7,10 @@
 # TRYLOBITE is a trylobite checkout. Its own build makes the disk, with
 # httpd and dhcp enabled (no sshd: only port 80 is forwarded), and then
 # `tools/fs.py www` puts out/ in /var/www over its placeholder index.html.
+# httpd's service file is trylobite's with recheck= added: the pages
+# change only when the disk is rebuilt, so a kept page is sent without
+# asking the file server whether it changed (a trylobite older than the
+# key ignores it).
 
 TRYLOBITE ?= ../trylobite
 DETRYTUS_SRC ?= ../detrytus
@@ -25,6 +29,10 @@ disk: site.img
 site.img: out/index.html
 	$(MAKE) -C $(TRYLOBITE) DISK=$(abspath $@.tmp) BLOCKS=$(BLOCKS) ENABLED="dhcp httpd" $(abspath $@.tmp)
 	$(TRYLOBITE)/tools/fs.py www $@.tmp out
+	rm -rf $@.svc && mkdir $@.svc
+	{ cat $(TRYLOBITE)/usr/share/svc/httpd; echo recheck=86400; } > $@.svc/httpd
+	$(TRYLOBITE)/tools/fs.py services $@.tmp $@.svc httpd
+	rm -rf $@.svc
 	mv $@.tmp $@
 
 # /try/: detrytus's rust/wasm module, and a trylobite disk with no
@@ -57,4 +65,4 @@ check:
 	uv run ruff format --check build.py tests
 
 clean:
-	rm -rf out site.img site.img.tmp try.img.tmp static/try/*.gz
+	rm -rf out site.img site.img.tmp site.img.svc try.img.tmp static/try/*.gz
