@@ -10,9 +10,9 @@
 # httpd's service file is trylobite's with two keys added. recheck=: the pages
 # change only when the disk is rebuilt, so a kept page is sent without
 # asking the file server whether it changed (a trylobite older than the
-# key ignores it). log.console=: keeps httpd's log on the console, which is
-# the container's log, once trylobite's log server (sgaduuw/trylobite#333)
-# takes services' output; until then the key does nothing.
+# key ignores it). log.disabled=: httpd's lines go straight to the console,
+# the container's log. log.console=1 goes through trylobite's log server,
+# whose queue can drop lines, and writes a disk that every start replaces.
 
 TRYLOBITE ?= ../trylobite
 DETRYTUS_SRC ?= ../detrytus
@@ -32,7 +32,7 @@ site.img: out/index.html
 	$(MAKE) -C $(TRYLOBITE) DISK=$(abspath $@.tmp) BLOCKS=$(BLOCKS) ENABLED="dhcp httpd" $(abspath $@.tmp)
 	$(TRYLOBITE)/tools/fs.py www $@.tmp out
 	rm -rf $@.svc && mkdir $@.svc
-	{ cat $(TRYLOBITE)/usr/share/svc/httpd; echo recheck=86400; echo log.console=1; } > $@.svc/httpd
+	{ cat $(TRYLOBITE)/usr/share/svc/httpd; echo recheck=86400; echo log.disabled=1; } > $@.svc/httpd
 	$(TRYLOBITE)/tools/fs.py services $@.tmp $@.svc httpd
 	rm -rf $@.svc
 	mv $@.tmp $@
