@@ -28,7 +28,9 @@ Some things to type at the `$` prompt, each followed by Enter:
   to the [copy-on-write disk](/filesystem/) and reads it back.
 - `df` says how much of the disk's 243 blocks is in use.
 - `echo $((3 * 9))` does arithmetic, in ternary underneath.
-- `rmandel` draws a Mandelbrot set, in a Rust program compiled for Detrytus.
+- `mandel` shows the Mandelbrot set, worked out in the machine's own
+  ternary floating point. The arrow keys move the cursor, `+` and `-`
+  zoom, and `q` leaves.
 - `exit` ends the shell, and the machine powers off.
 
 There is no network here: the machine has no network card, so the

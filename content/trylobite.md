@@ -91,8 +91,8 @@ Trylobite is a small Unix-like system, and will feel familiar:
   quoting, line editing with history and Tab completion, and job control
   with Ctrl-Z, `jobs`, `fg` and `bg`.
 - **Run real programs.** `grep`, `sort`, `find`, `diff`, `tar`, `less`,
-  `ps`, `top`, `kill`, `df`, a `vi` editor, and toys like `rmandel`, which
-  draws the Mandelbrot set.
+  `ps`, `top`, `kill`, `df`, a `vi` editor, and toys like `mandel`, which
+  shows the Mandelbrot set and lets you zoom in on it.
 - **Keep files.** Files live on a disk image, in a copy-on-write filesystem
   with owners, permissions and timestamps, which a power cut can never
   leave half written.
@@ -135,7 +135,7 @@ make run
 
 The first `make` compiles every program and takes a few minutes. You then
 get the boot messages and a `$` prompt: try `ls`, `hello | upper`, `ps`,
-`rmandel` or `vi notes`. `exit` powers the machine off.
+`mandel` or `vi notes`. `exit` powers the machine off.
 
 ## Read more
 
