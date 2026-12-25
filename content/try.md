@@ -29,8 +29,8 @@ Some things to type at the `$` prompt, each followed by Enter:
 - `df` says how much of the disk's 243 blocks is in use.
 - `echo $((3 * 9))` does arithmetic, in ternary underneath.
 - `mandel` shows the Mandelbrot set, worked out in the machine's own
-  ternary floating point. Move the cursor with the arrow keys, zoom in on
-  it with `+` and out with `-`, and press `q` to leave.
+  ternary floating point. The arrow keys move the cursor, `+` and `-`
+  zoom, and `q` leaves.
 - `exit` ends the shell, and the machine powers off.
 
 There is no network here: the machine has no network card, so the
