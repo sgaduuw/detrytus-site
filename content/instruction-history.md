@@ -160,10 +160,10 @@ the filled dots on the timeline at the top.
   device on the side, reached like any other device. The main
   instruction set stayed ternary.
 
-- **Let in: binary loads and stores (0.14).** Trylobite's programs are
-    written in Rust, another language made for binary machines. They are
-    written for Detrytus, so they can do without the bit tricks that sank
-    Linux. But Rust still keeps a number in memory the binary way: as 4
+- **Let in: binary loads and stores (0.14).** Trylobite's programs were
+    then written in Rust, another language made for binary machines. They
+    were written for Detrytus, so they could do without the bit tricks that
+    sank Linux. But Rust still keeps a number in memory the binary way: as 4
     bytes, each in a tryte of its own. So every time a program read or
     wrote such a number, Detrytus had to take it apart or put it together
     from four pieces, step by step.
