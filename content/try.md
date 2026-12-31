@@ -20,7 +20,7 @@ Some things to type at the `$` prompt, each followed by Enter:
 
 - `ls /bin` lists the programs, with their sizes in trytes.
 - `uname -a` says what is running.
-- `rthreads` counts primes on several threads at once, and says how
+- `primes` counts primes on two threads at once, and says how
   many of the machine's three harts (its processor cores) it used.
 - `date` reads the clock, which comes from your computer.
 - `cat /etc/passwd` shows a file.

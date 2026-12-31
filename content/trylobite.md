@@ -112,9 +112,11 @@ Drivers and filesystem are processes like any other:
           └──▶ ipd (ARP, ping, UDP, TCP) ──▶ netd (frames) ──▶ network device
 ```
 
-Trylobite is written in Detrytus assembly and Rust. The Rust is translated
-from the compiler's intermediate code to Detrytus machine code by
-Detrytus's own tools.
+Trylobite is written in
+[Tryst](https://github.com/sgaduuw/detrytus/blob/main/docs/tryst.md),
+Detrytus's own language, with Detrytus assembly where it meets the
+machine. The cryptography is in Rust, which Detrytus's own tools translate
+from the compiler's intermediate code to Detrytus machine code.
 
 ## Run it yourself {#install}
 
